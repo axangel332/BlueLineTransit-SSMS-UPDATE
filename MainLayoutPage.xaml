@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BlueLineTransit_FinalProject.MainLayoutPage"
+             Title="BlueLine Transit"
+             Shell.NavBarIsVisible="False">
+
+    <Grid ColumnDefinitions="280,*" 
+          RowDefinitions="*"
+          BackgroundColor="White">
+        
+        <!-- Left Sidebar: Fixed Position -->
+        <Grid Grid.Column="0"
+              BackgroundColor="{StaticResource BlueLineDark}"
+              RowDefinitions="Auto,*,Auto">
+            
+            <!-- Top: Logo and Branding -->
+            <VerticalStackLayout Grid.Row="0"
+                                  Padding="20,30,20,30"
+                                  Spacing="8">
+                <HorizontalStackLayout Spacing="12"
+                                       VerticalOptions="Center">
+                    <Image Source="bl.png"
+                           WidthRequest="40"
+                           HeightRequest="40"
+                           Aspect="AspectFit" />
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="BlueLine Transit"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               FontFamily="OpenSansSemibold" />
+                        <Label Text="Logistics Management"
+                               FontSize="11"
+                               TextColor="White"
+                               FontFamily="OpenSansRegular"
+                               Opacity="0.8" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+            
+            <!-- Middle: Navigation Menu -->
+            <ScrollView Grid.Row="1"
+                        VerticalScrollBarVisibility="Never">
+                <VerticalStackLayout Padding="15,0,15,20"
+                                     Spacing="8">
+                   
+                    
+                    <!-- Dashboard -->
+                    <Border x:Name="DashboardNav"
+                            BackgroundColor="{StaticResource BlueLineMedium}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="15,12"
+                            Margin="0,0,0,4">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnDashboardTapped" />
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="12">
+                            <Label Text="📊"
+                                   FontSize="18"
+                                   VerticalOptions="Center" />
+                            <Label Text="Dashboard"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   FontFamily="OpenSansSemibold"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    
+                    <!-- Manage Users -->
+                    <Border x:Name="UsersNav"
+                            BackgroundColor="Transparent"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="15,12"
+                            Margin="0,0,0,4">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnUsersTapped" />
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="12">
+                            <Label Text="👤"
+                                   FontSize="18"
+                                   VerticalOptions="Center" />
+                            <Label Text="Manage Users"
+                                   FontSize="15"
+                                   TextColor="White"
+                                   FontFamily="OpenSansRegular"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    
+                    <!-- Manage Drivers -->
+                    <Border x:Name="DriversNav"
+                            BackgroundColor="Transparent"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="15,12"
+                            Margin="0,0,0,4">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnDriversTapped" />
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="12">
+                            <Label Text="🚗"
+                                   FontSize="18"
+                                   VerticalOptions="Center" />
+                            <Label Text="Manage Drivers"
+                                   FontSize="15"
+                                   TextColor="White"
+                                   FontFamily="OpenSansRegular"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    
+                    <!-- Manage Vehicles -->
+                    <Border x:Name="VehiclesNav"
+                            BackgroundColor="Transparent"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="15,12"
+                            Margin="0,0,0,4">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnVehiclesTapped" />
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="12">
+                            <Label Text="🚚"
+                                   FontSize="18"
+                                   VerticalOptions="Center" />
+                            <Label Text="Manage Vehicles"
+                                   FontSize="15"
+                                   TextColor="White"
+                                   FontFamily="OpenSansRegular"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    
+                    <!-- Manage Clients -->
+                    <Border x:Name="ClientsNav"
+                            BackgroundColor="Transparent"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="15,12"
+                            Margin="0,0,0,4">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnClientsTapped" />
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="12">
+                            <Label Text="📄"
+                                   FontSize="18"
+                                   VerticalOptions="Center" />
+                            <Label Text="Manage Clients"
+                                   FontSize="15"
+                                   TextColor="White"
+                                   FontFamily="OpenSansRegular"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    
+                    <!-- Manage Transactions -->
+                    <Border x:Name="TransactionsNav"
+                            BackgroundColor="Transparent"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="15,12"
+                            Margin="0,0,0,4">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTransactionsTapped" />
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="12">
+                            <Label Text="💰"
+                                   FontSize="18"
+                                   VerticalOptions="Center" />
+                            <Label Text="Manage Transactions"
+                                   FontSize="15"
+                                   TextColor="White"
+                                   FontFamily="OpenSansRegular"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+            
+            <!-- Bottom: User Profile -->
+            <Border Grid.Row="2"
+                    BackgroundColor="Transparent"
+                    Padding="20,20,20,30">
+                <VerticalStackLayout Spacing="12">
+                    <HorizontalStackLayout Spacing="12">
+                        <Border BackgroundColor="{StaticResource BlueLineMedium}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 25"
+                                WidthRequest="50"
+                                HeightRequest="50"
+                                Padding="0">
+                            <Label Text="SA"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   FontFamily="OpenSansSemibold"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="System Administrator"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   FontFamily="OpenSansSemibold" />
+                            <Label Text="admin@bluelinetransit.com"
+                                   FontSize="11"
+                                   TextColor="White"
+                                   FontFamily="OpenSansRegular"
+                                   Opacity="0.8" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                    
+                    <Border BackgroundColor="{StaticResource BlueLineMedium}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 6"
+                            Padding="8,4"
+                            HorizontalOptions="Start">
+                        <Label Text="Admin"
+                               FontSize="11"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               FontFamily="OpenSansSemibold" />
+                    </Border>
+                    
+                    <Button Text="Sign Out →"
+                            Clicked="OnSignOutClicked"
+                            BackgroundColor="White"
+                            TextColor="{StaticResource BlueLineDark}"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            FontFamily="OpenSansSemibold"
+                            CornerRadius="8"
+                            HeightRequest="40"
+                            Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+        
+        <!-- Right Content Area: Scrollable -->
+        <Grid x:Name="ContentArea"
+              Grid.Column="1"
+              BackgroundColor="#F5F5F5" />
+    </Grid>
+</ContentPage>
+

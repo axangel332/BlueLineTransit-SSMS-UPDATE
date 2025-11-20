@@ -1,0 +1,1476 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:BlueLineTransit_FinalProject.ViewModels"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Maui;assembly=LiveChartsCore.SkiaSharpView.Maui"
+             x:Class="BlueLineTransit_FinalProject.Views.DashboardPage"
+             x:DataType="viewmodels:DashboardViewModel">
+
+    <ScrollView BackgroundColor="#F5F5F5">
+        <VerticalStackLayout Padding="40,30,40,40"
+                             Spacing="30">
+            
+            <!-- Header -->
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Dashboard"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Gray900}"
+                       FontFamily="OpenSansSemibold" />
+                <Label Text="Comprehensive system analytics and monitoring"
+                       FontSize="16"
+                       TextColor="{StaticResource Gray600}"
+                       FontFamily="OpenSansRegular" />
+            </VerticalStackLayout>
+            
+            <!-- Analytics Section -->
+            <VerticalStackLayout Spacing="20">
+                <Label Text="Analytics"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Gray900}"
+                       FontFamily="OpenSansSemibold" />
+                
+                <!-- Revenue Cards Row 1 -->
+                <Grid ColumnDefinitions="*,*,*,*"
+                      ColumnSpacing="20"
+                      RowSpacing="20">
+                    
+                    <!-- Daily Revenue -->
+                    <Border Grid.Column="0"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="20">
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                                    Offset="0,2"
+                                    Radius="8"
+                                    Opacity="0.1" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Daily Revenue"
+                                   FontSize="14"
+                                   TextColor="{StaticResource Gray600}"
+                                   FontFamily="OpenSansRegular" />
+                            <Label Text="₱12,450"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold" />
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="↑"
+                                       FontSize="14"
+                                       TextColor="#10B981"
+                                       FontAttributes="Bold" />
+                                <Label Text="+12.5% from yesterday"
+                                       FontSize="12"
+                                       TextColor="#10B981"
+                                       FontFamily="OpenSansRegular" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                    
+                    <!-- Weekly Revenue -->
+                    <Border Grid.Column="1"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="20">
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                                    Offset="0,2"
+                                    Radius="8"
+                                    Opacity="0.1" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Weekly Revenue"
+                                   FontSize="14"
+                                   TextColor="{StaticResource Gray600}"
+                                   FontFamily="OpenSansRegular" />
+                            <Label Text="₱87,150"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold" />
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="↑"
+                                       FontSize="14"
+                                       TextColor="#10B981"
+                                       FontAttributes="Bold" />
+                                <Label Text="+8.3% from last week"
+                                       FontSize="12"
+                                       TextColor="#10B981"
+                                       FontFamily="OpenSansRegular" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                    
+                    <!-- Monthly Revenue -->
+                    <Border Grid.Column="2"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="20">
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                                    Offset="0,2"
+                                    Radius="8"
+                                    Opacity="0.1" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Monthly Revenue"
+                                   FontSize="14"
+                                   TextColor="{StaticResource Gray600}"
+                                   FontFamily="OpenSansRegular" />
+                            <Label Text="₱352,600"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold" />
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="↑"
+                                       FontSize="14"
+                                       TextColor="#10B981"
+                                       FontAttributes="Bold" />
+                                <Label Text="+15.2% from last month"
+                                       FontSize="12"
+                                       TextColor="#10B981"
+                                       FontFamily="OpenSansRegular" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                    
+                    <!-- Annual Revenue -->
+                    <Border Grid.Column="3"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="20">
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                                    Offset="0,2"
+                                    Radius="8"
+                                    Opacity="0.1" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Annual Revenue"
+                                   FontSize="14"
+                                   TextColor="{StaticResource Gray600}"
+                                   FontFamily="OpenSansRegular" />
+                            <Label Text="₱4.23M"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold" />
+                            <Label Text="On track for year goal"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray500}"
+                                   FontFamily="OpenSansRegular" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+                
+                <!-- Operations Cards Row 2 -->
+                <Grid ColumnDefinitions="*,*,*,*"
+                      ColumnSpacing="20">
+                    
+                    <!-- Registered Clients -->
+                    <Border Grid.Column="0"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="20">
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                                    Offset="0,2"
+                                    Radius="8"
+                                    Opacity="0.1" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Registered Clients"
+                                   FontSize="14"
+                                   TextColor="{StaticResource Gray600}"
+                                   FontFamily="OpenSansRegular" />
+                            <Label Text="{Binding RegisteredClientsCount, StringFormat='{0:N0}'}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold" />
+                            <Label Text="{Binding ClientsDetailText}"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray500}"
+                                   FontFamily="OpenSansRegular" />
+                        </VerticalStackLayout>
+                    </Border>
+                    
+                    <!-- Total Vehicles -->
+                    <Border Grid.Column="1"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="20">
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                                    Offset="0,2"
+                                    Radius="8"
+                                    Opacity="0.1" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Total Vehicles"
+                                   FontSize="14"
+                                   TextColor="{StaticResource Gray600}"
+                                   FontFamily="OpenSansRegular" />
+                            <Label Text="{Binding TotalVehiclesCount}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold" />
+                            <Label Text="{Binding VehiclesDetailText}"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray500}"
+                                   FontFamily="OpenSansRegular" />
+                        </VerticalStackLayout>
+                    </Border>
+                    
+                    <!-- Active Drivers -->
+                    <Border Grid.Column="2"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="20">
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                                    Offset="0,2"
+                                    Radius="8"
+                                    Opacity="0.1" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Active Drivers"
+                                   FontSize="14"
+                                   TextColor="{StaticResource Gray600}"
+                                   FontFamily="OpenSansRegular" />
+                            <Label Text="{Binding ActiveDriversCount}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold" />
+                            <Label Text="{Binding DriversDetailText}"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray500}"
+                                   FontFamily="OpenSansRegular" />
+                        </VerticalStackLayout>
+                    </Border>
+                    
+                    <!-- Overall Transactions -->
+                    <Border Grid.Column="3"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="20">
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                                    Offset="0,2"
+                                    Radius="8"
+                                    Opacity="0.1" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Overall Transactions"
+                                   FontSize="14"
+                                   TextColor="{StaticResource Gray600}"
+                                   FontFamily="OpenSansRegular" />
+                            <Label Text="1,035"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold" />
+                            <Label Text="This month"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray500}"
+                                   FontFamily="OpenSansRegular" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+            
+            <!-- Charts Section -->
+            <VerticalStackLayout Spacing="20">
+                <Label Text="Charts"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Gray900}"
+                       FontFamily="OpenSansSemibold" />
+                
+                <!-- Monthly Revenue Trend and Weekly Order Distribution -->
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="20">
+                    
+                    <!-- Monthly Revenue Trend (Area Chart) -->
+                    <Border Grid.Column="0"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="25">
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                                    Offset="0,2"
+                                    Radius="8"
+                                    Opacity="0.1" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="15">
+                            <Label Text="Monthly Revenue Trend"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold" />
+                            
+                            <!-- LiveCharts Area Chart -->
+                            <lvc:CartesianChart Series="{Binding MonthlyRevenueSeries}"
+                                                XAxes="{Binding XAxisMonthly}"
+                                                YAxes="{Binding YAxisMonthly}"
+                                                HeightRequest="250"
+                                                TooltipPosition="Top"
+                                                TooltipBackgroundPaint="{Binding TooltipBackground}"
+                                                TooltipTextPaint="{Binding TooltipTextPaint}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    
+                    <!-- Weekly Order Distribution (Bar Chart) -->
+                    <Border Grid.Column="1"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="25">
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                                    Offset="0,2"
+                                    Radius="8"
+                                    Opacity="0.1" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="15">
+                            <Label Text="Weekly Order Distribution"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold" />
+                            
+                            <!-- LiveCharts Stacked Bar Chart -->
+                            <lvc:CartesianChart Series="{Binding WeeklyOrderSeries}"
+                                                XAxes="{Binding XAxisWeekly}"
+                                                YAxes="{Binding YAxisWeekly}"
+                                                HeightRequest="250"
+                                                TooltipPosition="Top"
+                                                TooltipBackgroundPaint="{Binding TooltipBackground}"
+                                                TooltipTextPaint="{Binding TooltipTextPaint}" />
+                            
+                            <!-- Legend -->
+                            <HorizontalStackLayout Spacing="20"
+                                                   HorizontalOptions="Center"
+                                                   Margin="0,10,0,0">
+                                <HorizontalStackLayout Spacing="6">
+                                    <BoxView Color="{StaticResource Gray900}"
+                                            WidthRequest="16"
+                                            HeightRequest="16"
+                                            VerticalOptions="Center" />
+                                    <Label Text="Completed"
+                                           FontSize="12"
+                                           TextColor="{StaticResource Gray600}"
+                                           FontFamily="OpenSansRegular" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Spacing="6">
+                                    <BoxView Color="{StaticResource Gray400}"
+                                            WidthRequest="16"
+                                            HeightRequest="16"
+                                            VerticalOptions="Center" />
+                                    <Label Text="In Transit"
+                                           FontSize="12"
+                                           TextColor="{StaticResource Gray600}"
+                                           FontFamily="OpenSansRegular" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Spacing="6">
+                                    <BoxView Color="{StaticResource Gray200}"
+                                            WidthRequest="16"
+                                            HeightRequest="16"
+                                            VerticalOptions="Center" />
+                                    <Label Text="Pending"
+                                           FontSize="12"
+                                           TextColor="{StaticResource Gray600}"
+                                           FontFamily="OpenSansRegular" />
+                                </HorizontalStackLayout>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+                
+                <!-- Delivery Status Distribution and Status Breakdown -->
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="20">
+                    
+                    <!-- Delivery Status Distribution (Pie Chart) -->
+                    <Border Grid.Column="0"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="25">
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                                    Offset="0,2"
+                                    Radius="8"
+                                    Opacity="0.1" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="15">
+                            <Label Text="Delivery Status Distribution"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold" />
+                            
+                            <!-- LiveCharts Pie Chart -->
+                            <lvc:PieChart Series="{Binding DeliveryStatusSeries}"
+                                         HeightRequest="250"
+                                         TooltipPosition="Right"
+                                         TooltipBackgroundPaint="{Binding TooltipBackground}"
+                                         TooltipTextPaint="{Binding TooltipTextPaint}" />
+                            
+                            <!-- Legend -->
+                            <VerticalStackLayout Spacing="8"
+                                                Margin="0,10,0,0">
+                                <HorizontalStackLayout Spacing="12">
+                                    <BoxView Color="#212121"
+                                            WidthRequest="16"
+                                            HeightRequest="16"
+                                            VerticalOptions="Center" />
+                                    <Label Text="Completed: 83%"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansSemibold" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Spacing="12">
+                                    <BoxView Color="#919191"
+                                            WidthRequest="16"
+                                            HeightRequest="16"
+                                            VerticalOptions="Center" />
+                                    <Label Text="In Transit: 12%"
+                                           FontSize="14"
+                                           TextColor="{StaticResource Gray600}"
+                                           FontFamily="OpenSansRegular" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Spacing="12">
+                                    <BoxView Color="#C8C8C8"
+                                            WidthRequest="16"
+                                            HeightRequest="16"
+                                            VerticalOptions="Center" />
+                                    <Label Text="Pending: 4%"
+                                           FontSize="14"
+                                           TextColor="{StaticResource Gray600}"
+                                           FontFamily="OpenSansRegular" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Spacing="12">
+                                    <BoxView Color="#E8E8E8"
+                                            WidthRequest="16"
+                                            HeightRequest="16"
+                                            VerticalOptions="Center" />
+                                    <Label Text="Cancelled: 1%"
+                                           FontSize="14"
+                                           TextColor="{StaticResource Gray600}"
+                                           FontFamily="OpenSansRegular" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                    
+                    <!-- Status Breakdown -->
+                    <Border Grid.Column="1"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="25">
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                                    Offset="0,2"
+                                    Radius="8"
+                                    Opacity="0.1" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="15">
+                            <Label Text="Status Breakdown"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold" />
+                            
+                            <!-- Completed -->
+                            <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto"
+                                  ColumnSpacing="10"
+                                  RowSpacing="0">
+                                
+                                <Label Grid.Column="1"
+                                       Text="Completed"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold"
+                                       VerticalOptions="Center" />
+                                <ProgressBar Grid.Column="2"
+                                            Progress="0.827"
+                                            ProgressColor="{StaticResource Gray900}"
+                                            BackgroundColor="{StaticResource Gray200}"
+                                            HeightRequest="8"
+                                            VerticalOptions="Center" />
+                                <Label Grid.Column="3"
+                                       Text="82.7%"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray600}"
+                                       FontFamily="OpenSansRegular"
+                                       VerticalOptions="Center"
+                                       Margin="10,0,0,0" />
+                                <Label Grid.Column="4"
+                                       Text="856"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold"
+                                       VerticalOptions="Center"
+                                       Margin="10,0,0,0" />
+                            </Grid>
+                            
+                            <!-- In Transit -->
+                            <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto"
+                                  ColumnSpacing="10"
+                                  RowSpacing="0">
+                                
+                                <Label Grid.Column="1"
+                                       Text="In Transit"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold"
+                                       VerticalOptions="Center" />
+                                <ProgressBar Grid.Column="2"
+                                            Progress="0.12"
+                                            ProgressColor="{StaticResource Gray900}"
+                                            BackgroundColor="{StaticResource Gray200}"
+                                            HeightRequest="8"
+                                            VerticalOptions="Center" />
+                                <Label Grid.Column="3"
+                                       Text="12.0%"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray600}"
+                                       FontFamily="OpenSansRegular"
+                                       VerticalOptions="Center"
+                                       Margin="10,0,0,0" />
+                                <Label Grid.Column="4"
+                                       Text="124"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold"
+                                       VerticalOptions="Center"
+                                       Margin="10,0,0,0" />
+                            </Grid>
+                            
+                            <!-- Pending -->
+                            <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto"
+                                  ColumnSpacing="10"
+                                  RowSpacing="0">
+                                
+                                <Label Grid.Column="1"
+                                       Text="Pending"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold"
+                                       VerticalOptions="Center" />
+                                <ProgressBar Grid.Column="2"
+                                            Progress="0.042"
+                                            ProgressColor="{StaticResource Gray900}"
+                                            BackgroundColor="{StaticResource Gray200}"
+                                            HeightRequest="8"
+                                            VerticalOptions="Center" />
+                                <Label Grid.Column="3"
+                                       Text="4.2%"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray600}"
+                                       FontFamily="OpenSansRegular"
+                                       VerticalOptions="Center"
+                                       Margin="10,0,0,0" />
+                                <Label Grid.Column="4"
+                                       Text="43"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold"
+                                       VerticalOptions="Center"
+                                       Margin="10,0,0,0" />
+                            </Grid>
+                            
+                            <!-- Summary Section -->
+                            <VerticalStackLayout Spacing="12"
+                                                Margin="0,20,0,0">
+                                <Label Text="Summary"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                                
+                                <Grid ColumnDefinitions="*,*"
+                                      RowDefinitions="Auto,Auto"
+                                      ColumnSpacing="20"
+                                      RowSpacing="12">
+                                    <!-- Completed -->
+                                    <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
+                                        <Label Text="Completed"
+                                               FontSize="13"
+                                               TextColor="{StaticResource Gray600}"
+                                               FontFamily="OpenSansRegular" />
+                                        <Label Text="856"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource Gray900}"
+                                               FontFamily="OpenSansSemibold" />
+                                    </VerticalStackLayout>
+                                    
+                                    <!-- In Transit -->
+                                    <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="4">
+                                        <Label Text="In Transit"
+                                               FontSize="13"
+                                               TextColor="{StaticResource Gray600}"
+                                               FontFamily="OpenSansRegular" />
+                                        <Label Text="124"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource Gray900}"
+                                               FontFamily="OpenSansSemibold" />
+                                    </VerticalStackLayout>
+                                    
+                                    <!-- Pending -->
+                                    <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="4">
+                                        <Label Text="Pending"
+                                               FontSize="13"
+                                               TextColor="{StaticResource Gray600}"
+                                               FontFamily="OpenSansRegular" />
+                                        <Label Text="43"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource Gray900}"
+                                               FontFamily="OpenSansSemibold" />
+                                    </VerticalStackLayout>
+                                    
+                                    <!-- Cancelled -->
+                                    <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="4">
+                                        <Label Text="Cancelled"
+                                               FontSize="13"
+                                               TextColor="{StaticResource Gray600}"
+                                               FontFamily="OpenSansRegular" />
+                                        <Label Text="12"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource Gray900}"
+                                               FontFamily="OpenSansSemibold" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+                
+                <!-- Driver Performance Table -->
+                <Border BackgroundColor="White"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="25">
+                    <Border.Shadow>
+                        <Shadow Brush="Black"
+                                Offset="0,2"
+                                Radius="8"
+                                Opacity="0.1" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="Reports"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}"
+                               FontFamily="OpenSansSemibold" />
+                        
+                        <!-- Tabs -->
+                        <HorizontalStackLayout Spacing="0">
+                            <Border x:Name="DriverPerformanceTab"
+                                    BackgroundColor="{StaticResource Gray200}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8,8,0,0"
+                                    Padding="20,12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnDriverPerformanceTabTapped" />
+                                </Border.GestureRecognizers>
+                                <Label Text="Driver Performance"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold" />
+                            </Border>
+                            <Border x:Name="RecentTransactionsTab"
+                                    BackgroundColor="Transparent"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8,8,0,0"
+                                    Padding="20,12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnRecentTransactionsTabTapped" />
+                                </Border.GestureRecognizers>
+                                <Label Text="Recent Transactions"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray600}"
+                                       FontFamily="OpenSansRegular" />
+                            </Border>
+                            <Border x:Name="AuditLogsTab"
+                                    BackgroundColor="Transparent"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8,8,0,0"
+                                    Padding="20,12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnAuditLogsTabTapped" />
+                                </Border.GestureRecognizers>
+                                <Label Text="Audit Logs"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray600}"
+                                       FontFamily="OpenSansRegular" />
+                            </Border>
+                        </HorizontalStackLayout>
+                        
+                        <!-- Driver Performance Content -->
+                        <VerticalStackLayout IsVisible="{Binding IsDriverPerformanceVisible}"
+                                            Spacing="0">
+                            <Label Text="Driver Performance &amp; Ratings"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold"
+                                   Margin="0,10,0,0" />
+                            
+                            <!-- Table Header -->
+                            <Grid ColumnDefinitions="120,*,100,100,120"
+                                  Padding="15,12"
+                                  BackgroundColor="{StaticResource Gray100}"
+                                  Margin="0,10,0,0">
+                                <Label Grid.Column="0"
+                                       Text="Driver ID"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Grid.Column="1"
+                                       Text="Name"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Grid.Column="2"
+                                       Text="Completed Orders"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Grid.Column="3"
+                                       Text="On-Time Rate"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Grid.Column="4"
+                                       Text="Performance Score"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                            </Grid>
+                            
+                            <!-- Table Rows -->
+                            <VerticalStackLayout Spacing="0">
+                                <!-- Row 1 -->
+                                <Grid ColumnDefinitions="120,*,100,100,120"
+                                      Padding="15,15"
+                                      Margin="0,0,0,1"
+                                      BackgroundColor="White">
+                                    <Label Grid.Column="0"
+                                           Text="DRV-001"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="Fiel Gumanit"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="234"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="3"
+                                           Text="96%"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="4"
+                                           Text="Good"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#10B981"
+                                           FontFamily="OpenSansSemibold" />
+                                </Grid>
+                                
+                                <!-- Row 2 -->
+                                <Grid ColumnDefinitions="120,*,100,100,120"
+                                      Padding="15,15"
+                                      Margin="0,0,0,1"
+                                      BackgroundColor="{StaticResource Gray100}">
+                                    <Label Grid.Column="0"
+                                           Text="DRV-002"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="John Estoy"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="289"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="3"
+                                           Text="98%"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="4"
+                                           Text="Good"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#10B981"
+                                           FontFamily="OpenSansSemibold" />
+                                </Grid>
+                                
+                                <!-- Row 3 -->
+                                <Grid ColumnDefinitions="120,*,100,100,120"
+                                      Padding="15,15"
+                                      Margin="0,0,0,1"
+                                      BackgroundColor="White">
+                                    <Label Grid.Column="0"
+                                           Text="DRV-003"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="Kim Noyad"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="159"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="3"
+                                           Text="78%"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="4"
+                                           Text="Average"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#F59E0B"
+                                           FontFamily="OpenSansSemibold" />
+                                </Grid>
+                                
+                                <!-- Row 4 -->
+                                <Grid ColumnDefinitions="120,*,100,100,120"
+                                      Padding="15,15"
+                                      BackgroundColor="{StaticResource Gray100}">
+                                    <Label Grid.Column="0"
+                                           Text="DRV-004"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="Shan Tan"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="245"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="3"
+                                           Text="95%"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="4"
+                                           Text="Good"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#10B981"
+                                           FontFamily="OpenSansSemibold" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                        
+                        <!-- Recent Transactions Content -->
+                        <VerticalStackLayout IsVisible="{Binding IsRecentTransactionsVisible}"
+                                            Spacing="0">
+                            <Label Text="Recent Transactions"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold"
+                                   Margin="0,10,0,0" />
+                            
+                            <!-- Table Header -->
+                            <Grid ColumnDefinitions="100,*,100,*,100,100"
+                                  Padding="15,12"
+                                  BackgroundColor="{StaticResource Gray100}"
+                                  Margin="0,10,0,0">
+                                <Label Grid.Column="0"
+                                       Text="Order ID"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Grid.Column="1"
+                                       Text="Client"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Grid.Column="2"
+                                       Text="Amount"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Grid.Column="3"
+                                       Text="Driver"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Grid.Column="4"
+                                       Text="Date"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Grid.Column="5"
+                                       Text="Status"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                            </Grid>
+                            
+                            <!-- Table Rows -->
+                            <VerticalStackLayout Spacing="0">
+                                <!-- Row 1 -->
+                                <Grid ColumnDefinitions="100,*,100,*,100,100"
+                                      Padding="15,15"
+                                      Margin="0,0,0,1"
+                                      BackgroundColor="White">
+                                    <Label Grid.Column="0"
+                                           Text="ORD-156"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="John Smith"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="₱450"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="3"
+                                           Text="Michael Johnson"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="4"
+                                           Text="2025-10-27"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Border Grid.Column="5"
+                                            BackgroundColor="{StaticResource Gray200}"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 12"
+                                            Padding="8,4"
+                                            HorizontalOptions="Start">
+                                        <Label Text="In Transit"
+                                               FontSize="11"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource Gray700}"
+                                               FontFamily="OpenSansSemibold" />
+                                    </Border>
+                                </Grid>
+                                
+                                <!-- Row 2 -->
+                                <Grid ColumnDefinitions="100,*,100,*,100,100"
+                                      Padding="15,15"
+                                      Margin="0,0,0,1"
+                                      BackgroundColor="{StaticResource Gray100}">
+                                    <Label Grid.Column="0"
+                                           Text="ORD-155"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="Maria Garcia"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="₱320"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="3"
+                                           Text="Sarah Williams"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="4"
+                                           Text="2025-10-27"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Border Grid.Column="5"
+                                            BackgroundColor="{StaticResource Gray200}"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 12"
+                                            Padding="8,4"
+                                            HorizontalOptions="Start">
+                                        <Label Text="In Transit"
+                                               FontSize="11"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource Gray700}"
+                                               FontFamily="OpenSansSemibold" />
+                                    </Border>
+                                </Grid>
+                                
+                                <!-- Row 3 -->
+                                <Grid ColumnDefinitions="100,*,100,*,100,100"
+                                      Padding="15,15"
+                                      Margin="0,0,0,1"
+                                      BackgroundColor="White">
+                                    <Label Grid.Column="0"
+                                           Text="ORD-154"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="Robert Lee"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="₱580"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="3"
+                                           Text="Not assigned"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray500}"
+                                           FontFamily="OpenSansRegular"
+                                           Opacity="0.7" />
+                                    <Label Grid.Column="4"
+                                           Text="2025-10-27"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Border Grid.Column="5"
+                                            BackgroundColor="{StaticResource Gray200}"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 12"
+                                            Padding="8,4"
+                                            HorizontalOptions="Start">
+                                        <Label Text="Pending"
+                                               FontSize="11"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource Gray700}"
+                                               FontFamily="OpenSansSemibold" />
+                                    </Border>
+                                </Grid>
+                                
+                                <!-- Row 4 -->
+                                <Grid ColumnDefinitions="100,*,100,*,100,100"
+                                      Padding="15,15"
+                                      Margin="0,0,0,1"
+                                      BackgroundColor="{StaticResource Gray100}">
+                                    <Label Grid.Column="0"
+                                           Text="ORD-153"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="Emily Davis"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="₱275"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="3"
+                                           Text="David Brown"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="4"
+                                           Text="2025-10-26"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Border Grid.Column="5"
+                                            BackgroundColor="{StaticResource Gray900}"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 12"
+                                            Padding="8,4"
+                                            HorizontalOptions="Start">
+                                        <Label Text="Complete"
+                                               FontSize="11"
+                                               FontAttributes="Bold"
+                                               TextColor="White"
+                                               FontFamily="OpenSansSemibold" />
+                                    </Border>
+                                </Grid>
+                                
+                                <!-- Row 5 -->
+                                <Grid ColumnDefinitions="100,*,100,*,100,100"
+                                      Padding="15,15"
+                                      BackgroundColor="White">
+                                    <Label Grid.Column="0"
+                                           Text="ORD-152"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="James Wilson"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="₱390"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="3"
+                                           Text="Lisa Anderson"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="4"
+                                           Text="2025-10-26"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Border Grid.Column="5"
+                                            BackgroundColor="{StaticResource Gray900}"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 12"
+                                            Padding="8,4"
+                                            HorizontalOptions="Start">
+                                        <Label Text="Complete"
+                                               FontSize="11"
+                                               FontAttributes="Bold"
+                                               TextColor="White"
+                                               FontFamily="OpenSansSemibold" />
+                                    </Border>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                        
+                        <!-- Audit Logs Content -->
+                        <VerticalStackLayout IsVisible="{Binding IsAuditLogsVisible}"
+                                            Spacing="0">
+                            <Label Text="Audit Logs / Recent Activities"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"
+                                   FontFamily="OpenSansSemibold"
+                                   Margin="0,10,0,0" />
+                            <Label Text="Track all system activities by Drivers, Staff, and Admins."
+                                   FontSize="14"
+                                   TextColor="{StaticResource Gray600}"
+                                   FontFamily="OpenSansRegular"
+                                   Margin="0,5,0,15" />
+                            
+                            <!-- Table Header -->
+                            <Grid ColumnDefinitions="180,*,120,*"
+                                  Padding="15,12"
+                                  BackgroundColor="{StaticResource Gray100}"
+                                  Margin="0,0,0,0">
+                                <Label Grid.Column="0"
+                                       Text="Timestamp"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Grid.Column="1"
+                                       Text="User"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Grid.Column="2"
+                                       Text="Action"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Grid.Column="3"
+                                       Text="Details"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray700}"
+                                       FontFamily="OpenSansSemibold" />
+                            </Grid>
+                            
+                            <!-- Table Rows -->
+                            <VerticalStackLayout Spacing="0">
+                                <!-- Row 1 -->
+                                <Grid ColumnDefinitions="180,*,120,*"
+                                      Padding="15,15"
+                                      Margin="0,0,0,1"
+                                      BackgroundColor="White">
+                                    <Label Grid.Column="0"
+                                           Text="2025-10-27 14:32:15"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="Lisa Chen (Staff)"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="Created Order"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#10B981"
+                                           FontFamily="OpenSansSemibold" />
+                                    <Label Grid.Column="3"
+                                           Text="Order #ORD-156 for John Smith"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                </Grid>
+                                
+                                <!-- Row 2 -->
+                                <Grid ColumnDefinitions="180,*,120,*"
+                                      Padding="15,15"
+                                      Margin="0,0,0,1"
+                                      BackgroundColor="{StaticResource Gray100}">
+                                    <Label Grid.Column="0"
+                                           Text="2025-10-27 14:28:42"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="Mike Rodriguez (Dispatcher)"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="Assigned Driver"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#3B82F6"
+                                           FontFamily="OpenSansSemibold" />
+                                    <Label Grid.Column="3"
+                                           Text="Assigned Michael Johnson to Order #ORD-155"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                </Grid>
+                                
+                                <!-- Row 3 -->
+                                <Grid ColumnDefinitions="180,*,120,*"
+                                      Padding="15,15"
+                                      Margin="0,0,0,1"
+                                      BackgroundColor="White">
+                                    <Label Grid.Column="0"
+                                           Text="2025-10-27 14:15:33"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="Sarah Williams (Admin)"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="Added Vehicle"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#10B981"
+                                           FontFamily="OpenSansSemibold" />
+                                    <Label Grid.Column="3"
+                                           Text="Vehicle #VH-024 (Toyota HiAce)"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                </Grid>
+                                
+                                <!-- Row 4 -->
+                                <Grid ColumnDefinitions="180,*,120,*"
+                                      Padding="15,15"
+                                      Margin="0,0,0,1"
+                                      BackgroundColor="{StaticResource Gray100}">
+                                    <Label Grid.Column="0"
+                                           Text="2025-10-27 13:58:21"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="Lisa Chen (Staff)"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="Updated Client"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#3B82F6"
+                                           FontFamily="OpenSansSemibold" />
+                                    <Label Grid.Column="3"
+                                           Text="Client #CLT-045 information updated"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                </Grid>
+                                
+                                <!-- Row 5 -->
+                                <Grid ColumnDefinitions="180,*,120,*"
+                                      Padding="15,15"
+                                      Margin="0,0,0,1"
+                                      BackgroundColor="White">
+                                    <Label Grid.Column="0"
+                                           Text="2025-10-27 13:42:10"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="Sarah Williams (Admin)"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="Added Driver"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#10B981"
+                                           FontFamily="OpenSansSemibold" />
+                                    <Label Grid.Column="3"
+                                           Text="Driver #DRV-012 (James Wilson)"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                </Grid>
+                                
+                                <!-- Row 6 -->
+                                <Grid ColumnDefinitions="180,*,120,*"
+                                      Padding="15,15"
+                                      Margin="0,0,0,1"
+                                      BackgroundColor="{StaticResource Gray100}">
+                                    <Label Grid.Column="0"
+                                           Text="2025-10-27 13:25:55"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="Mike Rodriguez (Dispatcher)"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="Completed Order"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#A855F7"
+                                           FontFamily="OpenSansSemibold" />
+                                    <Label Grid.Column="3"
+                                           Text="Order #ORD-152 marked as complete"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                </Grid>
+                                
+                                <!-- Row 7 -->
+                                <Grid ColumnDefinitions="180,*,120,*"
+                                      Padding="15,15"
+                                      Margin="0,0,0,1"
+                                      BackgroundColor="White">
+                                    <Label Grid.Column="0"
+                                           Text="2025-10-27 12:58:34"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="Lisa Chen (Staff)"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="Created Order"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#10B981"
+                                           FontFamily="OpenSansSemibold" />
+                                    <Label Grid.Column="3"
+                                           Text="Order #ORD-154 for Maria Garcia"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                </Grid>
+                                
+                                <!-- Row 8 -->
+                                <Grid ColumnDefinitions="180,*,120,*"
+                                      Padding="15,15"
+                                      BackgroundColor="{StaticResource Gray100}">
+                                    <Label Grid.Column="0"
+                                           Text="2025-10-27 12:30:18"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="1"
+                                           Text="John Martinez (Super Admin)"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                    <Label Grid.Column="2"
+                                           Text="Updated Settings"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#3B82F6"
+                                           FontFamily="OpenSansSemibold" />
+                                    <Label Grid.Column="3"
+                                           Text="System configuration updated"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray900}"
+                                           FontFamily="OpenSansRegular" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>
+

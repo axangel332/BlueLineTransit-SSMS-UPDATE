@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:BlueLineTransit_FinalProject.ViewModels"
+             xmlns:converters="clr-namespace:BlueLineTransit_FinalProject"
+             x:Class="BlueLineTransit_FinalProject.LoginPage"
+             x:DataType="viewmodels:LoginViewModel"
+             Title="Login"
+             Shell.NavBarIsVisible="False">
+
+    <Grid ColumnDefinitions="1.5*,*" RowDefinitions="*">
+        
+        <!-- Left Section: Gradient Background with Decorative Elements -->
+        <Grid Grid.Column="0">
+            <!-- Vertical Gradient Background -->
+            <BoxView>
+                <BoxView.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="{StaticResource BlueLineDark}" Offset="0" />
+                        <GradientStop Color="{StaticResource BlueLineMedium}" Offset="1" />
+                    </LinearGradientBrush>
+                </BoxView.Background>
+            </BoxView>
+            
+            <!-- Decorative Circular Shape (Upper Right) -->
+            
+            
+            <!-- Decorative Rounded Rectangles -->
+            
+            
+            
+            
+            <!-- Content -->
+            <VerticalStackLayout Padding="60,80,40,80"
+                                 Spacing="30"
+                                 VerticalOptions="Start">
+                <!-- Logo with Background for Visibility -->
+                <Border BackgroundColor="White"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="20"
+                        HorizontalOptions="Start"
+                        WidthRequest="240"
+                        HeightRequest="240">
+                    <Border.Shadow>
+                        <Shadow Brush="Black"
+                                Offset="0,8"
+                                Radius="20"
+                                Opacity="0.3" />
+                    </Border.Shadow>
+                    <Image Source="bl.png"
+                           WidthRequest="200"
+                           HeightRequest="200"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+                
+                <Label Text="Welcome to"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       FontFamily="OpenSansSemibold" />
+                <Label Text="BlueLine Transit"
+                       FontSize="48"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       FontFamily="OpenSansSemibold"
+                       Margin="0,-10,0,0" />
+                <Label Text="Your trusted partner in efficient and reliable logistics management. We deliver excellence in transportation and supply chain solutions."
+                       FontSize="16"
+                       TextColor="White"
+                       FontFamily="OpenSansRegular"
+                       LineBreakMode="WordWrap"
+                       Opacity="0.9"
+                       Margin="0,20,0,0" />
+            </VerticalStackLayout>
+        </Grid>
+        
+        <!-- Right Section: White Login Panel -->
+        <Grid Grid.Column="1"
+              BackgroundColor="White"
+              Padding="50,60,50,60">
+            
+            <VerticalStackLayout Spacing="30"
+                                 VerticalOptions="Center">
+                
+                <!-- Header -->
+                <Label Text="USER LOGIN"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Gray600}"
+                       FontFamily="OpenSansSemibold"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,0,0,10" />
+                
+                <!-- Email Entry -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="{StaticResource BlueLineAccent}"
+                        Padding="0"
+                        StrokeShape="RoundRectangle 12"
+                        HeightRequest="52"
+                        Opacity="0.3">
+                    <Grid ColumnDefinitions="Auto,*" Padding="16,0">
+                        <Label Grid.Column="0"
+                               Text="👤"
+                               FontSize="20"
+                               TextColor="black"
+                               VerticalOptions="Center"
+                               Margin="0,0,12,0" />
+                        <Entry Grid.Column="1"
+                               Text="{Binding Email}"
+                               Placeholder="Email"
+                               Keyboard="Email"
+                               BackgroundColor="Transparent"
+                               TextColor="Black"
+                               PlaceholderColor="Black"
+                               FontSize="15"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+                <Label Text="{Binding EmailError}"
+                       TextColor="#EF4444"
+                       FontSize="12"
+                       Margin="4,-5,0,0"
+                       IsVisible="{Binding EmailError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                
+                <!-- Password Entry -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="{StaticResource BlueLineAccent}"
+                        Padding="0"
+                        StrokeShape="RoundRectangle 12"
+                        HeightRequest="52"
+                        Opacity="0.3">
+                    <Grid ColumnDefinitions="Auto,*" Padding="16,0">
+                        <Label Grid.Column="0"
+                               Text="🔒"
+                               FontSize="20"
+                               TextColor="{StaticResource Gray400}"
+                               VerticalOptions="Center"
+                               Margin="0,0,12,0" />
+                        <Entry Grid.Column="1"
+                               Text="{Binding Password}"
+                               Placeholder="Password"
+                               IsPassword="True"
+                               BackgroundColor="Transparent"
+                               TextColor="Black"
+                               PlaceholderColor="Black"
+                               FontSize="15"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+                <Label Text="{Binding PasswordError}"
+                       TextColor="#EF4444"
+                       FontSize="12"
+                       Margin="4,-5,0,0"
+                       IsVisible="{Binding PasswordError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                
+                <!-- Error Message -->
+                <Label Text="{Binding ErrorMessage}"
+                       TextColor="#EF4444"
+                       FontSize="13"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,5,0,0"
+                       IsVisible="{Binding ErrorMessage, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                
+                <!-- Login Button with Gradient -->
+                <Button Text="LOGIN"
+                        Command="{Binding LoginCommand}"
+                        IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"
+                        Margin="0,15,0,0"
+                        HeightRequest="52"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        FontFamily="OpenSansSemibold"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HorizontalOptions="Fill">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="{StaticResource BlueLineMedium}" Offset="0" />
+                            <GradientStop Color="{StaticResource BlueLineDark}" Offset="1" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                    <Button.Shadow>
+                        <Shadow Brush="{StaticResource BlueLineDark}"
+                                Offset="0,4"
+                                Radius="12"
+                                Opacity="0.3" />
+                    </Button.Shadow>
+                </Button>
+                
+                <!-- Loading Indicator -->
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                   IsVisible="{Binding IsLoading}"
+                                   Color="{StaticResource BlueLineDark}"
+                                   Margin="0,12,0,0"
+                                   HeightRequest="24" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Converter for checking if string is not null or empty -->
+            <converters:IsStringNotNullOrEmptyConverter x:Key="IsStringNotNullOrEmptyConverter" />
+            <!-- Inverted Bool Converter -->
+            <converters:InvertedBoolConverter x:Key="InvertedBoolConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+</ContentPage>

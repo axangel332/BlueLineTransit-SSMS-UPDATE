@@ -1,0 +1,1159 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:BlueLineTransit_FinalProject.ViewModels"
+             xmlns:models="clr-namespace:BlueLineTransit_FinalProject.Models"
+             xmlns:core="clr-namespace:BlueLineTransit_FinalProject"
+             xmlns:converters="clr-namespace:BlueLineTransit_FinalProject.Converters"
+             xmlns:system="clr-namespace:System;assembly=mscorlib"
+             x:Class="BlueLineTransit_FinalProject.Views.ManageTransactionsPage"
+             x:DataType="viewmodels:ManageTransactionsViewModel"
+             x:Name="TransactionsPageRoot"
+             BackgroundColor="#F5F5F5">
+
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <core:IsStringNotNullOrEmptyConverter x:Key="IsStringNotNullOrEmptyConverter" />
+            <converters:OrderStatusToColorConverter x:Key="OrderStatusToColorConverter" />
+            <Style x:Key="ModalEntryStyle" TargetType="Entry">
+                <Setter Property="TextColor" Value="{StaticResource Gray900}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource Gray400}" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Margin" Value="16,0" />
+            </Style>
+            <Style x:Key="ModalPickerStyle" TargetType="Picker">
+                <Setter Property="TextColor" Value="{StaticResource Gray900}" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Margin" Value="16,0" />
+            </Style>
+            <Style x:Key="ModalDatePickerStyle" TargetType="DatePicker">
+                <Setter Property="TextColor" Value="{StaticResource Gray900}" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Margin" Value="12,0" />
+            </Style>
+            <Style x:Key="ModalEditorStyle" TargetType="Editor">
+                <Setter Property="TextColor" Value="{StaticResource Gray900}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource Gray400}" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Margin" Value="16,8" />
+            </Style>
+        </ResourceDictionary>
+    </ContentView.Resources>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="40,30"
+                                 Spacing="30">
+                <!-- Header -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Order Management"
+                               FontSize="34"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}"
+                               FontFamily="OpenSansSemibold" />
+                        <Label Text="Create and manage orders for walk-in clients"
+                               FontSize="16"
+                               TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                    <Button Text="+ Create Order"
+                            Command="{Binding ShowCreateOrderModalCommand}"
+                            BackgroundColor="{StaticResource BlueLineMedium}"
+                            TextColor="White"
+                            FontFamily="OpenSansSemibold"
+                            FontSize="16"
+                            CornerRadius="10"
+                            Padding="22,0"
+                            HeightRequest="48"
+                            HorizontalOptions="End"
+                            VerticalOptions="Start" />
+                </Grid>
+
+                <!-- Active Orders -->
+                <VerticalStackLayout Spacing="18">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Active Orders"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}" />
+                        <Label Text="Pending and in-transit orders"
+                               FontSize="14"
+                               TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+
+                    <Border StrokeShape="RoundRectangle 12"
+                            StrokeThickness="0"
+                            BackgroundColor="White"
+                            Padding="30">
+                        <VerticalStackLayout Spacing="20">
+                            <!-- Search -->
+                            <Border Stroke="{StaticResource Gray200}"
+                                    StrokeShape="RoundRectangle 10"
+                                    BackgroundColor="{StaticResource Gray50}"
+                                    Padding="0"
+                                    HeightRequest="50">
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <Label Text="🔍"
+                                           FontSize="18"
+                                           VerticalOptions="Center"
+                                           Margin="16,0" />
+                                    <Entry Grid.Column="1"
+                                           Text="{Binding ActiveSearchText}"
+                                           Placeholder="Search active orders..."
+                                           BackgroundColor="Transparent"
+                                           TextColor="{StaticResource Gray900}"
+                                           PlaceholderColor="{StaticResource Gray400}"
+                                           FontSize="15"
+                                           Margin="0,0,16,0" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Table Header -->
+                            <Grid ColumnDefinitions="1.2*,1.8*,1*,1.2*,2*,0.8*,1*,1*,0.8*"
+                                  Padding="12"
+                                  BackgroundColor="{StaticResource Gray100}">
+                                <Label Text="Order ID" TextColor="{StaticResource Gray700}" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="1" TextColor="{StaticResource Gray700}" Text="Client Info" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="2" TextColor="{StaticResource Gray700}" Text="Service" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="3" TextColor="{StaticResource Gray700}" Text="Cargo" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="4" TextColor="{StaticResource Gray700}" Text="Route" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="5" TextColor="{StaticResource Gray700}" Text="Amount" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="6" TextColor="{StaticResource Gray700}" Text="Scheduled" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="7" TextColor="{StaticResource Gray700}" Text="Status" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="8" TextColor="{StaticResource Gray700}" Text="Actions" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" />
+                            </Grid>
+
+                            <CollectionView ItemsSource="{Binding FilteredActiveOrders}">
+                                <CollectionView.EmptyView>
+                                    <VerticalStackLayout Padding="20"
+                                                         HorizontalOptions="Center"
+                                                         VerticalOptions="Center">
+                                        <Label Text="No active orders yet."
+                                               TextColor="{StaticResource Gray500}"
+                                               FontSize="14" />
+                                    </VerticalStackLayout>
+                                </CollectionView.EmptyView>
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Order">
+                                        <Grid ColumnDefinitions="1.2*,1.8*,1*,1.2*,2*,0.8*,1*,1*,0.8*"
+                                              Padding="16,18"
+                                              BackgroundColor="White">
+                                            <BoxView Grid.ColumnSpan="9"
+                                                     HeightRequest="1"
+                                                     Color="{StaticResource Gray200}"
+                                                     VerticalOptions="End"
+                                                     Margin="0,18,0,0" />
+                                            <Label Text="{Binding OrderId}"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{StaticResource Gray900}" />
+                                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                                <Label Text="{Binding ClientName}"
+                                                       FontAttributes="Bold"
+                                                       FontSize="14"
+                                                       TextColor="{StaticResource Gray900}" />
+                                                <Label Text="{Binding ClientPhone}"
+                                                       FontSize="12"
+                                                       TextColor="{StaticResource Gray500}" />
+                                            </VerticalStackLayout>
+                                            <Label Grid.Column="2"
+                                                   Text="{Binding ServiceType}"
+                                                   FontSize="13"
+                                                   TextColor="{StaticResource Gray900}" />
+                                            <Label Grid.Column="3"
+                                                   Text="{Binding CargoDescription}"
+                                                   FontSize="13"
+                                                   TextColor="{StaticResource Gray800}" />
+                                            <VerticalStackLayout Grid.Column="4" Spacing="4">
+                                                <Label Text="{Binding Origin}"
+                                                       FontSize="12"
+                                                       TextColor="{StaticResource Gray700}" />
+                                                <Label Text="{Binding Destination}"
+                                                       FontSize="12"
+                                                       TextColor="{StaticResource Gray500}" />
+                                            </VerticalStackLayout>
+                                            <Label Grid.Column="5"
+                                                   Text="{Binding Amount, StringFormat='₱{0:N0}'}"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{StaticResource Gray900}" />
+                                            <Label Grid.Column="6"
+                                                   Text="{Binding ScheduledDate, StringFormat='{0:yyyy-MM-dd}'}"
+                                                   FontSize="13"
+                                                   TextColor="{StaticResource Gray700}" />
+                                            <Label Grid.Column="7"
+                                                   Text="{Binding Status}"
+                                                   FontSize="13"
+                                                   TextColor="{Binding Status, Converter={StaticResource OrderStatusToColorConverter}}" />
+                                            <HorizontalStackLayout Grid.Column="8"
+                                                                   Spacing="8"
+                                                                   HorizontalOptions="Center">
+                                                <Border WidthRequest="34"
+                                                        HeightRequest="34"
+                                                        StrokeThickness="0"
+                                                        StrokeShape="RoundRectangle 10"
+                                                        BackgroundColor="{StaticResource Gray100}">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Command="{Binding Source={x:Reference TransactionsPageRoot}, Path=BindingContext.ShowOrderDetailsCommand}"
+                                                                              CommandParameter="{Binding .}" />
+                                                    </Border.GestureRecognizers>
+                                                    <Label Text="👁"
+                                                           FontSize="14"
+                                                           HorizontalOptions="Center"
+                                                           VerticalOptions="Center" />
+                                                </Border>
+                                                <Border WidthRequest="34"
+                                                        HeightRequest="34"
+                                                        StrokeThickness="0"
+                                                        StrokeShape="RoundRectangle 10"
+                                                        BackgroundColor="{StaticResource Gray100}">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Command="{Binding Source={x:Reference TransactionsPageRoot}, Path=BindingContext.ShowEditOrderModalCommand}"
+                                                                              CommandParameter="{Binding .}" />
+                                                    </Border.GestureRecognizers>
+                                                    <Image Source="edit_outline.png"
+                                                           WidthRequest="16"
+                                                           HeightRequest="16"
+                                                           HorizontalOptions="Center"
+                                                           VerticalOptions="Center" />
+                                                </Border>
+                                            </HorizontalStackLayout>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Recent Orders -->
+                <VerticalStackLayout Spacing="18">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Recent Orders"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}" />
+                        <Label Text="Successfully delivered orders"
+                               FontSize="14"
+                               TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+
+                    <Border StrokeShape="RoundRectangle 12"
+                            StrokeThickness="0"
+                            BackgroundColor="White"
+                            Padding="30">
+                        <VerticalStackLayout Spacing="20">
+                            <Border Stroke="{StaticResource Gray200}"
+                                    StrokeShape="RoundRectangle 10"
+                                    BackgroundColor="{StaticResource Gray50}"
+                                    Padding="0"
+                                    HeightRequest="50">
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <Label Text="🔍"
+                                           FontSize="18"
+                                           VerticalOptions="Center"
+                                           Margin="16,0" />
+                                    <Entry Grid.Column="1"
+                                           Text="{Binding RecentSearchText}"
+                                           Placeholder="Search delivered orders..."
+                                           BackgroundColor="Transparent"
+                                           TextColor="{StaticResource Gray900}"
+                                           PlaceholderColor="{StaticResource Gray400}"
+                                           FontSize="15"
+                                           Margin="0,0,16,0" />
+                                </Grid>
+                            </Border>
+
+                            <Grid ColumnDefinitions="1.2*,1.8*,1*,1.2*,2*,0.8*,1*,1*,0.8*"
+                                  Padding="12"
+                                  BackgroundColor="DimGray">
+                                <Label Text="Order ID" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="1" Text="Client Info" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="2" Text="Service" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="3" Text="Cargo" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="4" Text="Route" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="5" Text="Amount" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="6" Text="Scheduled" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="7" Text="Driver" FontSize="12" FontAttributes="Bold" />
+                                <Label Grid.Column="8" Text="Actions" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" />
+                            </Grid>
+
+                            <CollectionView ItemsSource="{Binding FilteredRecentOrders}">
+                                <CollectionView.EmptyView>
+                                    <VerticalStackLayout Padding="20"
+                                                         HorizontalOptions="Center"
+                                                         VerticalOptions="Center">
+                                        <Label Text="No delivered orders yet."
+                                               TextColor="{StaticResource Gray500}"
+                                               FontSize="14" />
+                                    </VerticalStackLayout>
+                                </CollectionView.EmptyView>
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Order">
+                                        <Grid ColumnDefinitions="1.2*,1.8*,1*,1.2*,2*,0.8*,1*,1*,0.8*"
+                                              Padding="16,18"
+                                              BackgroundColor="White">
+                                            <BoxView Grid.ColumnSpan="9"
+                                                     HeightRequest="1"
+                                                     Color="{StaticResource Gray200}"
+                                                     VerticalOptions="End"
+                                                     Margin="0,18,0,0" />
+                                            <Label Text="{Binding OrderId}"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{StaticResource Gray900}" />
+                                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                                <Label Text="{Binding ClientName}"
+                                                       FontAttributes="Bold"
+                                                       FontSize="14"
+                                                       TextColor="{StaticResource Gray900}" />
+                                                <Label Text="{Binding ClientPhone}"
+                                                       FontSize="12"
+                                                       TextColor="{StaticResource Gray500}" />
+                                            </VerticalStackLayout>
+                                            <Label Grid.Column="2"
+                                                   Text="{Binding ServiceType}"
+                                                   FontSize="13"
+                                                   TextColor="{StaticResource Gray900}" />
+                                            <Label Grid.Column="3"
+                                                   Text="{Binding CargoDescription}"
+                                                   FontSize="13"
+                                                   TextColor="{StaticResource Gray800}" />
+                                            <VerticalStackLayout Grid.Column="4" Spacing="4">
+                                                <Label Text="{Binding Origin}"
+                                                       FontSize="12"
+                                                       TextColor="{StaticResource Gray700}" />
+                                                <Label Text="{Binding Destination}"
+                                                       FontSize="12"
+                                                       TextColor="{StaticResource Gray500}" />
+                                            </VerticalStackLayout>
+                                            <Label Grid.Column="5"
+                                                   Text="{Binding Amount, StringFormat='₱{0:N0}'}"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{StaticResource Gray900}" />
+                                            <Label Grid.Column="6"
+                                                   Text="{Binding ScheduledDate, StringFormat='{0:yyyy-MM-dd}'}"
+                                                   FontSize="13"
+                                                   TextColor="{StaticResource Gray700}" />
+                                            <Label Grid.Column="7"
+                                                   Text="{Binding DriverName, StringFormat='{0}'}"
+                                                   FontSize="13"
+                                                   TextColor="{StaticResource Gray700}" />
+                                            <HorizontalStackLayout Grid.Column="8"
+                                                                   Spacing="8"
+                                                                   HorizontalOptions="Center">
+                                                <Border WidthRequest="34"
+                                                        HeightRequest="34"
+                                                        StrokeThickness="0"
+                                                        StrokeShape="RoundRectangle 10"
+                                                        BackgroundColor="{StaticResource Gray100}">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Command="{Binding Source={x:Reference TransactionsPageRoot}, Path=BindingContext.ShowOrderDetailsCommand}"
+                                                                              CommandParameter="{Binding .}" />
+                                                    </Border.GestureRecognizers>
+                                                    <Label Text="👁"
+                                                           FontSize="14"
+                                                           HorizontalOptions="Center"
+                                                           VerticalOptions="Center" />
+                                                </Border>
+                                                <Border WidthRequest="34"
+                                                        HeightRequest="34"
+                                                        StrokeThickness="0"
+                                                        StrokeShape="RoundRectangle 10"
+                                                        BackgroundColor="{StaticResource Gray100}">
+                                                <Border.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding Source={x:Reference TransactionsPageRoot}, Path=BindingContext.ShowEditOrderModalCommand}"
+                                                                          CommandParameter="{Binding .}" />
+                                                </Border.GestureRecognizers>
+                                                    <Image Source="edit_outline.png"
+                                                           WidthRequest="16"
+                                                           HeightRequest="16"
+                                                           HorizontalOptions="Center"
+                                                           VerticalOptions="Center" />
+                                                </Border>
+                                            </HorizontalStackLayout>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Create Order Modal -->
+        <Grid BackgroundColor="#70000000"
+              IsVisible="{Binding IsCreateOrderModalVisible}"
+              ZIndex="5">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseCreateOrderModalCommand}" />
+            </Grid.GestureRecognizers>
+            <Border WidthRequest="520"
+                    MaximumHeightRequest="680"
+                    BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+                <Grid RowDefinitions="Auto,*">
+                    <Grid Grid.Row="0"
+                          Padding="30,24"
+                          BackgroundColor="{StaticResource BlueLineDark}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Create Order for Walk-in Client"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White"
+                                   LineBreakMode="NoWrap" />
+                            <Label Text="Create a new order - No client account required"
+                                   FontSize="13"
+                                   TextColor="#F5F5F5" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <ScrollView Grid.Row="1">
+                        <VerticalStackLayout Padding="30"
+                                             Spacing="16">
+                            <!-- Select Client -->
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Select Client"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray800}" />
+                                <Border Stroke="{StaticResource Gray200}"
+                                        StrokeShape="RoundRectangle 16"
+                                        StrokeThickness="1"
+                                        BackgroundColor="White"
+                                        Padding="0">
+                                    <Picker ItemsSource="{Binding AvailableClients}"
+                                            ItemDisplayBinding="{Binding FullName}"
+                                            SelectedItem="{Binding SelectedClient}"
+                                            Title="Choose existing or new client"
+                                            Style="{StaticResource ModalPickerStyle}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Client Name / Phone -->
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="12">
+                                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                    <Label Text="Client Name"
+                                           FontAttributes="Bold"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray800}" />
+                                    <Border Stroke="{StaticResource Gray200}"
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="1"
+                                            BackgroundColor="White"
+                                            Padding="0">
+                                        <Entry Text="{Binding CreateClientName}"
+                                               Placeholder="Enter client name"
+                                               Style="{StaticResource ModalEntryStyle}" />
+                                    </Border>
+                                    <Label Text="{Binding CreateClientNameError}"
+                                           TextColor="#DC2626"
+                                           FontSize="11"
+                                           IsVisible="{Binding CreateClientNameError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="Client Phone"
+                                           FontAttributes="Bold"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray800}" />
+                                    <Border Stroke="{StaticResource Gray200}"
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="1"
+                                            BackgroundColor="White"
+                                            Padding="0">
+                                        <Entry Text="{Binding CreateClientPhone}"
+                                               Placeholder="09XX XXX XXXX"
+                                               Keyboard="Telephone"
+                                               Style="{StaticResource ModalEntryStyle}" />
+                                    </Border>
+                                    <Label Text="{Binding CreateClientPhoneError}"
+                                           TextColor="#DC2626"
+                                           FontSize="11"
+                                           IsVisible="{Binding CreateClientPhoneError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <!-- Service Type -->
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Service Type"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray800}" />
+                                <Border Stroke="{StaticResource Gray200}"
+                                        StrokeShape="RoundRectangle 16"
+                                        StrokeThickness="1"
+                                        BackgroundColor="White"
+                                        Padding="0">
+                                    <Picker ItemsSource="{Binding ServiceTypeOptions}"
+                                            SelectedItem="{Binding CreateServiceType}"
+                                            Style="{StaticResource ModalPickerStyle}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Addresses -->
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Pickup Address (Client Location)"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray800}" />
+                                <Border Stroke="{StaticResource Gray200}"
+                                        StrokeShape="RoundRectangle 16"
+                                        StrokeThickness="1"
+                                        BackgroundColor="White"
+                                        Padding="0">
+                                    <Entry Text="{Binding CreatePickupAddress}"
+                                           Placeholder="Enter client address"
+                                           Style="{StaticResource ModalEntryStyle}" />
+                                </Border>
+                                <Label Text="{Binding CreatePickupAddressError}"
+                                       TextColor="#DC2626"
+                                       FontSize="11"
+                                       IsVisible="{Binding CreatePickupAddressError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Drop-off Branch"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray800}" />
+                                <Border Stroke="{StaticResource Gray200}"
+                                        StrokeShape="RoundRectangle 16"
+                                        StrokeThickness="1"
+                                        BackgroundColor="White"
+                                        Padding="0">
+                                    <Picker ItemsSource="{Binding BranchOptions}"
+                                            SelectedItem="{Binding CreateDropoffBranch}"
+                                            Style="{StaticResource ModalPickerStyle}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Cargo Info -->
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="12">
+                                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                    <Label Text="Cargo Description"
+                                           FontAttributes="Bold"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray800}" />
+                                    <Border Stroke="{StaticResource Gray200}"
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="1"
+                                            BackgroundColor="White"
+                                            Padding="0">
+                                        <Entry Text="{Binding CreateCargoDescription}"
+                                               Placeholder="e.g., Documents, Electronics"
+                                               Style="{StaticResource ModalEntryStyle}" />
+                                    </Border>
+                                    <Label Text="{Binding CreateCargoDescriptionError}"
+                                           TextColor="#DC2626"
+                                           FontSize="11"
+                                           IsVisible="{Binding CreateCargoDescriptionError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="Cargo Weight (kg)"
+                                           FontAttributes="Bold"
+                                           FontSize="13" 
+                                           TextColor="{StaticResource Gray800}" />
+                                    <Border Stroke="{StaticResource Gray200}"
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="1"
+                                            BackgroundColor="White"
+                                            Padding="0">
+                                        <Entry Text="{Binding CreateCargoWeightText}"
+                                               Placeholder="e.g., 2.5"
+                                               Keyboard="Numeric"
+                                               Style="{StaticResource ModalEntryStyle}" />
+                                    </Border>
+                                    <Label Text="{Binding CreateCargoWeightError}"
+                                           TextColor="#DC2626"
+                                           FontSize="11"
+                                           IsVisible="{Binding CreateCargoWeightError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="12">
+                                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                    <Label Text="Scheduled Date"
+                                           FontAttributes="Bold"
+                                           FontSize="13" 
+                                           TextColor="{StaticResource Gray800}" />
+                                    <Border Stroke="{StaticResource Gray200}"
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="1"
+                                            BackgroundColor="White"
+                                            Padding="0">
+                                        <DatePicker Date="{Binding CreateScheduledDate}"
+                                                    MinimumDate="{x:Static system:DateTime.Today}"
+                                                    Style="{StaticResource ModalDatePickerStyle}" />
+                                    </Border>
+                                    <Label Text="{Binding CreateScheduledDateError}"
+                                           TextColor="#DC2626"
+                                           FontSize="11"
+                                           IsVisible="{Binding CreateScheduledDateError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="Calculated Amount"
+                                           FontAttributes="Bold"
+                                           FontSize="13" 
+                                           TextColor="{StaticResource Gray800}" />
+                                    <Border Stroke="{StaticResource Gray200}"
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="1"
+                                            BackgroundColor="White"
+                                            Padding="0">
+                                        <Entry Text="{Binding CreateCalculatedAmount, StringFormat='₱{0:N2}'}"
+                                               IsReadOnly="True"
+                                               FontAttributes="Bold"
+                                               Style="{StaticResource ModalEntryStyle}"
+                                               TextColor="{StaticResource BlueLineDark}" />
+                                    </Border>
+                                    <Label Text="Includes weight, distance + 12% VAT"
+                                           FontSize="11"
+                                           TextColor="{StaticResource Gray500}" />
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Additional Notes"
+                                       FontAttributes="Bold"
+                                       FontSize="13" 
+                                       TextColor="{StaticResource Gray800}" />
+                                <Border Stroke="{StaticResource Gray200}"
+                                        StrokeShape="RoundRectangle 12"
+                                        BackgroundColor="{StaticResource Gray50}"
+                                        Padding="0">
+                                    <Editor Text="{Binding CreateAdditionalNotes}"
+                                            HeightRequest="70"
+                                            BackgroundColor="Transparent"
+                                            Placeholder="Any special instructions"
+                                            Margin="16,8" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <Label Text="{Binding CreateGeneralError}"
+                                   TextColor="#DC2626"
+                                   FontSize="12"
+                                   IsVisible="{Binding CreateGeneralError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="12"
+                                  Margin="0,10,0,0">
+                                <Button Text="Cancel"
+                                        Command="{Binding CloseCreateOrderModalCommand}"
+                                        BackgroundColor="{StaticResource Gray200}"
+                                        TextColor="{StaticResource Gray700}"
+                                        CornerRadius="10"
+                                        HeightRequest="48" />
+                                <Button Grid.Column="1"
+                                        Text="Create Order"
+                                        Command="{Binding CreateOrderCommand}"
+                                        BackgroundColor="{StaticResource BlueLineDark}"
+                                        TextColor="White"
+                                        CornerRadius="10"
+                                        HeightRequest="48" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </ScrollView>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Edit Order Modal -->
+        <Grid BackgroundColor="#70000000"
+              IsVisible="{Binding IsEditOrderModalVisible}"
+              ZIndex="6">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseEditOrderModalCommand}" />
+            </Grid.GestureRecognizers>
+            <Border WidthRequest="520"
+                    MaximumHeightRequest="650"
+                    BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+                <Grid RowDefinitions="Auto,*">
+                    <Grid Grid.Row="0"
+                          Padding="30,24"
+                          BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="Edit Order"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Text="Update order details"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray600}"
+                                       FontFamily="OpenSansRegular" />
+                            </VerticalStackLayout>
+                            <Border Grid.Column="1"
+                                    BackgroundColor="Transparent"
+                                    StrokeThickness="1"
+                                    Stroke="{StaticResource Gray300}"
+                                    StrokeShape="RoundRectangle 20"
+                                    WidthRequest="40"
+                                    HeightRequest="40"
+                                    Padding="0">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CloseEditOrderModalCommand}" />
+                                </Border.GestureRecognizers>
+                                <Label Text="✕"
+                                       FontSize="18"
+                                       TextColor="{StaticResource Gray700}"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+                    </Grid>
+
+                    <ScrollView Grid.Row="1">
+                        <VerticalStackLayout Padding="30"
+                                             Spacing="16">
+                            <!-- Fields similar to create, but bound to Edit* properties -->
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="12">
+                                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                    <Label Text="Client Name"
+                                           FontAttributes="Bold"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray800}" />
+                                    <Border Stroke="{StaticResource Gray200}"
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="1"
+                                            BackgroundColor="{StaticResource Gray50}"
+                                            Padding="0">
+                                        <Entry Text="{Binding EditClientName}"
+                                               Placeholder="Client name"
+                                               Style="{StaticResource ModalEntryStyle}" />
+                                    </Border>
+                                    <Label Text="{Binding EditClientNameError}"
+                                           TextColor="#DC2626"
+                                           FontSize="11"
+                                           IsVisible="{Binding EditClientNameError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="Client Phone"
+                                           FontAttributes="Bold"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray800}" />
+                                    <Border Stroke="{StaticResource Gray200}"
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="1"
+                                            BackgroundColor="{StaticResource Gray50}"
+                                            Padding="0">
+                                        <Entry Text="{Binding EditClientPhone}"
+                                               Placeholder="+1 555-0000"
+                                               Keyboard="Telephone"
+                                               Style="{StaticResource ModalEntryStyle}" />
+                                    </Border>
+                                    <Label Text="{Binding EditClientPhoneError}"
+                                           TextColor="#DC2626"
+                                           FontSize="11"
+                                           IsVisible="{Binding EditClientPhoneError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Pickup Address (Client Location)"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray800}" />
+                                <Border Stroke="{StaticResource Gray200}"
+                                        StrokeShape="RoundRectangle 16"
+                                        StrokeThickness="1"
+                                        BackgroundColor="{StaticResource Gray50}"
+                                        Padding="0">
+                                    <Entry Text="{Binding EditPickupAddress}"
+                                           Placeholder="Client address"
+                                           Style="{StaticResource ModalEntryStyle}" />
+                                </Border>
+                                <Label Text="{Binding EditPickupAddressError}"
+                                       TextColor="#DC2626"
+                                       FontSize="11"
+                                       IsVisible="{Binding EditPickupAddressError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Drop-off Branch"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray800}" />
+                                <Border Stroke="{StaticResource Gray200}"
+                                        StrokeShape="RoundRectangle 16"
+                                        StrokeThickness="1"
+                                        BackgroundColor="{StaticResource Gray50}"
+                                        Padding="0">
+                                    <Picker ItemsSource="{Binding BranchOptions}"
+                                            SelectedItem="{Binding EditDropoffBranch}"
+                                            Style="{StaticResource ModalPickerStyle}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="12">
+                                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                    <Label Text="Cargo Description"
+                                           FontAttributes="Bold"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray800}" />
+                                    <Border Stroke="{StaticResource Gray200}"
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="1"
+                                            BackgroundColor="{StaticResource Gray50}"
+                                            Padding="0">
+                                        <Entry Text="{Binding EditCargoDescription}"
+                                               Placeholder="Cargo description"
+                                               Style="{StaticResource ModalEntryStyle}" />
+                                    </Border>
+                                    <Label Text="{Binding EditCargoDescriptionError}"
+                                           TextColor="#DC2626"
+                                           FontSize="11"
+                                           IsVisible="{Binding EditCargoDescriptionError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="Cargo Weight (kg)"
+                                           FontAttributes="Bold"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray800}" />
+                                    <Border Stroke="{StaticResource Gray200}"
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="1"
+                                            BackgroundColor="{StaticResource Gray50}"
+                                            Padding="0">
+                                        <Entry Text="{Binding EditCargoWeightText}"
+                                               Placeholder="e.g., 2.5"
+                                               Keyboard="Numeric"
+                                               Style="{StaticResource ModalEntryStyle}" />
+                                    </Border>
+                                    <Label Text="{Binding EditCargoWeightError}"
+                                           TextColor="#DC2626"
+                                           FontSize="11"
+                                           IsVisible="{Binding EditCargoWeightError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="12">
+                                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                    <Label Text="Scheduled Date"
+                                           FontAttributes="Bold"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray800}" />
+                                    <Border Stroke="{StaticResource Gray200}"
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="1"
+                                            BackgroundColor="{StaticResource Gray50}"
+                                            Padding="0">
+                                        <DatePicker Date="{Binding EditScheduledDate}"
+                                                    Style="{StaticResource ModalDatePickerStyle}" />
+                                    </Border>
+                                    <Label Text="{Binding EditScheduledDateError}"
+                                           TextColor="#DC2626"
+                                           FontSize="11"
+                                           IsVisible="{Binding EditScheduledDateError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="Calculated Amount"
+                                           FontAttributes="Bold"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray800}" />
+                                    <Border Stroke="{StaticResource Gray200}"
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="1"
+                                            BackgroundColor="{StaticResource Gray50}"
+                                            Padding="0">
+                                        <Entry Text="{Binding EditCalculatedAmount, StringFormat='₱{0:N2}'}"
+                                               IsReadOnly="True"
+                                               FontAttributes="Bold"
+                                               Style="{StaticResource ModalEntryStyle}"
+                                               TextColor="{StaticResource Gray900}" />
+                                    </Border>
+                                    <Label Text="Includes weight, distance + 12% VAT"
+                                           FontSize="11"
+                                           TextColor="{StaticResource Gray500}" />
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Additional Notes"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray800}" />
+                                <Border Stroke="{StaticResource Gray200}"
+                                        StrokeShape="RoundRectangle 12"
+                                        BackgroundColor="{StaticResource Gray50}"
+                                        Padding="0">
+                                    <Editor Text="{Binding EditAdditionalNotes}"
+                                            HeightRequest="70"
+                                            BackgroundColor="Transparent"
+                                            Placeholder="Any special instructions"
+                                            Margin="16,8" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <Label Text="{Binding EditGeneralError}"
+                                   TextColor="#DC2626"
+                                   FontSize="12"
+                                   IsVisible="{Binding EditGeneralError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="12"
+                                  Margin="0,10,0,0">
+                                <Button Text="Cancel"
+                                        Command="{Binding CloseEditOrderModalCommand}"
+                                        BackgroundColor="{StaticResource Gray200}"
+                                        TextColor="{StaticResource Gray700}"
+                                        CornerRadius="10"
+                                        HeightRequest="48"
+                                        FontFamily="OpenSansSemibold" />
+                                <Button Grid.Column="1"
+                                        Text="Update Order"
+                                        Command="{Binding UpdateOrderCommand}"
+                                        BackgroundColor="{StaticResource Gray900}"
+                                        TextColor="White"
+                                        CornerRadius="10"
+                                        HeightRequest="48"
+                                        FontFamily="OpenSansSemibold" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </ScrollView>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- View Details Modal -->
+        <Grid BackgroundColor="#70000000"
+              IsVisible="{Binding IsViewOrderModalVisible}"
+              ZIndex="7">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseViewModalCommand}" />
+            </Grid.GestureRecognizers>
+            <Border WidthRequest="420"
+                    BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout>
+                    <Grid Padding="28,24"
+                          BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="Transaction Details"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Text="{Binding SelectedOrderForView.OrderId, StringFormat='Complete information for {0}'}"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray600}"
+                                       FontFamily="OpenSansRegular" />
+                            </VerticalStackLayout>
+                            <Border Grid.Column="1"
+                                    BackgroundColor="Transparent"
+                                    StrokeThickness="1"
+                                    Stroke="{StaticResource Gray300}"
+                                    StrokeShape="RoundRectangle 20"
+                                    WidthRequest="40"
+                                    HeightRequest="40"
+                                    Padding="0">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CloseViewModalCommand}" />
+                                </Border.GestureRecognizers>
+                                <Label Text="✕"
+                                       FontSize="18"
+                                       TextColor="{StaticResource Gray700}"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+                    </Grid>
+
+                    <Grid Padding="28,20"
+                          ColumnDefinitions="*,*"
+                          ColumnSpacing="20"
+                          RowSpacing="16">
+                        <!-- Left Column -->
+                        <VerticalStackLayout Grid.Column="0" Spacing="16">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Order ID"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray900}" />
+                                <Label Text="{Binding SelectedOrderForView.OrderId}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray900}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Client Name"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray900}" />
+                                <Label Text="{Binding SelectedOrderForView.ClientName}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray900}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Cargo"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray900}" />
+                                <Label Text="{Binding SelectedOrderForView.CargoDescription}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray900}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Origin"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray900}" />
+                                <Label Text="{Binding SelectedOrderForView.Origin}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray900}"
+                                       LineBreakMode="WordWrap" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Amount"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray900}" />
+                                <Label Text="{Binding SelectedOrderForView.Amount, StringFormat='₱{0:N0}'}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray900}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Status"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray900}" />
+                                <Border Stroke="{StaticResource Gray300}"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 20"
+                                        BackgroundColor="{StaticResource Gray100}"
+                                        Padding="12,6"
+                                        HorizontalOptions="Start">
+                                    <Label Text="{Binding SelectedOrderForView.Status}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource Gray900}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Description"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray900}" />
+                                <Label Text="{Binding SelectedOrderForView.AdditionalNotes}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray900}"
+                                       LineBreakMode="WordWrap" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+
+                        <!-- Right Column -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="16">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Service Type"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray900}" />
+                                <Border Stroke="{StaticResource Gray300}"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 20"
+                                        BackgroundColor="{StaticResource Gray100}"
+                                        Padding="12,6"
+                                        HorizontalOptions="Start">
+                                    <Label Text="{Binding SelectedOrderForView.ServiceType}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource Gray900}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Client Phone"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray900}" />
+                                <Label Text="{Binding SelectedOrderForView.ClientPhone}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray900}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Destination"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray900}" />
+                                <Label Text="{Binding SelectedOrderForView.Destination}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray900}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Scheduled Date"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray900}" />
+                                <Label Text="{Binding SelectedOrderForView.ScheduledDate, StringFormat='{0:yyyy-MM-dd}'}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray900}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Request Date"
+                                       FontAttributes="Bold"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray900}" />
+                                <Label Text="{Binding SelectedOrderForView.RequestDate, StringFormat='{0:yyyy-MM-dd}'}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray900}" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- Toast -->
+        <Border Padding="16,10"
+                BackgroundColor="#111827"
+                StrokeShape="RoundRectangle 12"
+                HorizontalOptions="Center"
+                VerticalOptions="End"
+                Margin="0,0,0,30"
+                IsVisible="{Binding IsToastVisible}"
+                ZIndex="10">
+            <Label Text="{Binding ToastMessage}"
+                   TextColor="White"
+                   FontAttributes="Bold" />
+        </Border>
+    </Grid>
+</ContentView>
+

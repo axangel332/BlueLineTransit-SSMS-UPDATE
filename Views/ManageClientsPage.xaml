@@ -1,0 +1,810 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:BlueLineTransit_FinalProject.ViewModels"
+             xmlns:converters="clr-namespace:BlueLineTransit_FinalProject"
+             xmlns:models="clr-namespace:BlueLineTransit_FinalProject.Models"
+             x:Class="BlueLineTransit_FinalProject.Views.ManageClientsPage"
+             x:DataType="viewmodels:ManageClientsViewModel"
+             HorizontalOptions="FillAndExpand"
+             VerticalOptions="FillAndExpand">
+
+    <Grid RowDefinitions="*"
+          ColumnDefinitions="*"
+          HorizontalOptions="FillAndExpand"
+          VerticalOptions="FillAndExpand">
+        <ScrollView Grid.Row="0"
+                    Grid.Column="0"
+                    BackgroundColor="#F5F5F5"
+                    HorizontalOptions="FillAndExpand"
+                    VerticalOptions="FillAndExpand">
+            <VerticalStackLayout Padding="40,30,40,40"
+                             Spacing="30">
+
+                <!-- Header with Add Button -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="8">
+                        <Label Text="Client Management"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}"
+                               FontFamily="OpenSansSemibold" />
+                        <Label Text="Manage client information"
+                               FontSize="16"
+                               TextColor="{StaticResource Gray500}"
+                               FontFamily="OpenSansRegular" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1"
+                            Text="+ Add Client"
+                            Command="{Binding ShowAddClientModalCommand}"
+                            BackgroundColor="{StaticResource BlueLineMedium}"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            FontFamily="OpenSansSemibold"
+                            CornerRadius="8"
+                            HeightRequest="45"
+                            Padding="20,0"
+                            HorizontalOptions="End"
+                            VerticalOptions="Start" />
+                </Grid>
+
+                <!-- Search Bar -->
+                <Border StrokeThickness="1"
+                        Stroke="{StaticResource Gray300}"
+                        BackgroundColor="White"
+                        Padding="0"
+                        StrokeShape="RoundRectangle 8"
+                        HeightRequest="50">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Label Grid.Column="0"
+                               Text="🔍"
+                               FontSize="18"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center"
+                               Margin="16,0" />
+                        <Entry Grid.Column="1"
+                               Text="{Binding SearchText}"
+                               Placeholder="Search clients..."
+                               BackgroundColor="Transparent"
+                               TextColor="{StaticResource Gray900}"
+                               PlaceholderColor="{StaticResource Gray400}"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               Margin="0,0,16,0" />
+                    </Grid>
+                </Border>
+
+                <!-- Clients Table -->
+                <Border BackgroundColor="White"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="30">
+                    <Border.Shadow>
+                        <Shadow Brush="Black"
+                                Offset="0,2"
+                                Radius="8"
+                                Opacity="0.1" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="20">
+                        <Label Text="Clients"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}"
+                               FontFamily="OpenSansSemibold" />
+
+                        <!-- Table Header -->
+                        <Grid ColumnDefinitions="2*,2*,1.5*,2.5*,100"
+                              Padding="20,12"
+                              BackgroundColor="{StaticResource Gray100}"
+                              Margin="0,0,0,0">
+                            <Label Grid.Column="0"
+                                   Text="Full Name"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray700}"
+                                   FontFamily="OpenSansSemibold" />
+                            <Label Grid.Column="1"
+                                   Text="Email"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray700}"
+                                   FontFamily="OpenSansSemibold" />
+                            <Label Grid.Column="2"
+                                   Text="Contact Number"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray700}"
+                                   FontFamily="OpenSansSemibold" />
+                            <Label Grid.Column="3"
+                                   Text="Address"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray700}"
+                                   FontFamily="OpenSansSemibold" />
+                            <Label Grid.Column="4"
+                                   Text="Actions"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray700}"
+                                   FontFamily="OpenSansSemibold"
+                                   HorizontalOptions="Center" />
+                        </Grid>
+
+                        <!-- Table Rows -->
+                        <CollectionView ItemsSource="{Binding FilteredClients}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:Client">
+                                    <Grid ColumnDefinitions="2*,2*,1.5*,2.5*,100"
+                                          Padding="20,15"
+                                          Margin="0,0,0,0"
+                                          BackgroundColor="White">
+                                        <BoxView Grid.ColumnSpan="5"
+                                                 HeightRequest="1"
+                                                 Color="{StaticResource Gray200}"
+                                                 VerticalOptions="End"
+                                                 Margin="0,0,0,0"
+                                                 InputTransparent="True" />
+                                        <Label Grid.Column="0"
+                                               Text="{Binding FullName}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource Gray900}"
+                                               FontFamily="OpenSansRegular"
+                                               VerticalOptions="Center" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Email}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource Gray900}"
+                                               FontFamily="OpenSansRegular"
+                                               VerticalOptions="Center" />
+                                        <Label Grid.Column="2"
+                                               Text="{Binding ContactNumber}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource Gray900}"
+                                               FontFamily="OpenSansRegular"
+                                               VerticalOptions="Center" />
+                                        <Label Grid.Column="3"
+                                               Text="{Binding Address}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource Gray900}"
+                                               FontFamily="OpenSansRegular"
+                                               VerticalOptions="Center" />
+                                        <HorizontalStackLayout Grid.Column="4"
+                                                               Spacing="12"
+                                                               HorizontalOptions="Center"
+                                                               VerticalOptions="Center">
+                                            <ImageButton Source="edit_icon.png"
+                                                         BackgroundColor="Transparent"
+                                                         BorderWidth="1"
+                                                         BorderColor="{StaticResource Gray400}"
+                                                         CornerRadius="4"
+                                                         WidthRequest="32"
+                                                         HeightRequest="32"
+                                                         Padding="4"
+                                                         Clicked="OnEditClientClicked"
+                                                         CommandParameter="{Binding .}" />
+                                            <ImageButton Source="archive_outline.png"
+                                                         BackgroundColor="Transparent"
+                                                         BorderWidth="1"
+                                                         BorderColor="{StaticResource Gray400}"
+                                                         CornerRadius="4"
+                                                         WidthRequest="32"
+                                                         HeightRequest="32"
+                                                         Padding="4"
+                                                         Clicked="OnDeleteClientClicked"
+                                                         CommandParameter="{Binding .}" />
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Add Client Modal -->
+        <Grid Grid.Row="0"
+              Grid.Column="0"
+              IsVisible="{Binding IsAddClientModalVisible}"
+              BackgroundColor="#80000000"
+              ZIndex="9999"
+              InputTransparent="False">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnAddModalBackgroundTapped" />
+            </Grid.GestureRecognizers>
+            <Border BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="0"
+                    WidthRequest="600"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    InputTransparent="False">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+                <Border.Shadow>
+                    <Shadow Brush="Black"
+                            Offset="0,8"
+                            Radius="24"
+                            Opacity="0.3" />
+                </Border.Shadow>
+                <Grid RowDefinitions="Auto,*">
+                    <!-- Modal Header -->
+                    <Border Grid.Row="0"
+                            BackgroundColor="{StaticResource BlueLineMedium}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 16,16,0,0"
+                            Padding="25,20">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0"
+                                   Text="Add Client"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   FontFamily="OpenSansSemibold"
+                                   VerticalOptions="Center" />
+                            <Border Grid.Column="1"
+                                    BackgroundColor="Transparent"
+                                    StrokeThickness="1"
+                                    Stroke="White"
+                                    StrokeShape="RoundRectangle 20"
+                                    WidthRequest="40"
+                                    HeightRequest="40"
+                                    Padding="0">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CloseAddClientModalCommand}" />
+                                </Border.GestureRecognizers>
+                                <Label Text="✕"
+                                       FontSize="18"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Modal Content -->
+                    <ScrollView Grid.Row="1"
+                                VerticalScrollBarVisibility="Never">
+                        <VerticalStackLayout Padding="30"
+                                             Spacing="20">
+                            <!-- Full Name -->
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Full Name"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Border StrokeThickness="1"
+                                        Stroke="{StaticResource Gray300}"
+                                        BackgroundColor="White"
+                                        Padding="0"
+                                        StrokeShape="RoundRectangle 8"
+                                        HeightRequest="50">
+                                    <Entry Text="{Binding FullName}"
+                                           Placeholder="Enter full name"
+                                           BackgroundColor="Transparent"
+                                           TextColor="{StaticResource Gray900}"
+                                           PlaceholderColor="{StaticResource Gray400}"
+                                           FontSize="16"
+                                           VerticalOptions="Center"
+                                           Margin="16,0" />
+                                </Border>
+                                <Label Text="{Binding FullNameError}"
+                                       TextColor="#FCA5A5"
+                                       FontSize="12"
+                                       Margin="4,0,0,0"
+                                       IsVisible="{Binding FullNameError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                            </VerticalStackLayout>
+
+                            <!-- Email -->
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Email"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Border StrokeThickness="1"
+                                        Stroke="{StaticResource Gray300}"
+                                        BackgroundColor="White"
+                                        Padding="0"
+                                        StrokeShape="RoundRectangle 8"
+                                        HeightRequest="50">
+                                    <Entry Text="{Binding Email}"
+                                           Placeholder="Enter email address"
+                                           Keyboard="Email"
+                                           BackgroundColor="Transparent"
+                                           TextColor="{StaticResource Gray900}"
+                                           PlaceholderColor="{StaticResource Gray400}"
+                                           FontSize="16"
+                                           VerticalOptions="Center"
+                                           Margin="16,0" />
+                                </Border>
+                                <Label Text="{Binding EmailError}"
+                                       TextColor="#FCA5A5"
+                                       FontSize="12"
+                                       Margin="4,0,0,0"
+                                       IsVisible="{Binding EmailError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                            </VerticalStackLayout>
+
+                            <!-- Contact Number -->
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Contact Number"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Border StrokeThickness="1"
+                                        Stroke="{StaticResource Gray300}"
+                                        BackgroundColor="White"
+                                        Padding="0"
+                                        StrokeShape="RoundRectangle 8"
+                                        HeightRequest="50">
+                                    <Entry Text="{Binding ContactNumber}"
+                                           Placeholder="e.g. +1 555-0123"
+                                           Keyboard="Telephone"
+                                           BackgroundColor="Transparent"
+                                           TextColor="{StaticResource Gray900}"
+                                           PlaceholderColor="{StaticResource Gray400}"
+                                           FontSize="16"
+                                           VerticalOptions="Center"
+                                           Margin="16,0" />
+                                </Border>
+                                <Label Text="{Binding ContactNumberError}"
+                                       TextColor="#FCA5A5"
+                                       FontSize="12"
+                                       Margin="4,0,0,0"
+                                       IsVisible="{Binding ContactNumberError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                            </VerticalStackLayout>
+
+                            <!-- Address -->
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Address"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Border StrokeThickness="1"
+                                        Stroke="{StaticResource Gray300}"
+                                        BackgroundColor="White"
+                                        Padding="0"
+                                        StrokeShape="RoundRectangle 8"
+                                        HeightRequest="50">
+                                    <Entry Text="{Binding Address}"
+                                           Placeholder="Enter full address"
+                                           BackgroundColor="Transparent"
+                                           TextColor="{StaticResource Gray900}"
+                                           PlaceholderColor="{StaticResource Gray400}"
+                                           FontSize="16"
+                                           VerticalOptions="Center"
+                                           Margin="16,0" />
+                                </Border>
+                                <Label Text="{Binding AddressError}"
+                                       TextColor="#FCA5A5"
+                                       FontSize="12"
+                                       Margin="4,0,0,0"
+                                       IsVisible="{Binding AddressError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                            </VerticalStackLayout>
+
+                            <!-- Error Message -->
+                            <Label Text="{Binding ErrorMessage}"
+                                   TextColor="#FCA5A5"
+                                   FontSize="14"
+                                   IsVisible="{Binding ErrorMessage, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+
+                            <!-- Action Buttons -->
+                            <HorizontalStackLayout Spacing="12"
+                                                   Margin="0,10,0,0">
+                                <Button Text="Cancel"
+                                        Command="{Binding CloseAddClientModalCommand}"
+                                        BackgroundColor="{StaticResource Gray200}"
+                                        TextColor="{StaticResource Gray700}"
+                                        FontSize="16"
+                                        FontAttributes="Bold"
+                                        FontFamily="OpenSansSemibold"
+                                        CornerRadius="8"
+                                        HeightRequest="50"
+                                        HorizontalOptions="FillAndExpand" />
+                                <Button Text="Add Client"
+                                        Command="{Binding CreateClientCommand}"
+                                        IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"
+                                        BackgroundColor="{StaticResource BlueLineMedium}"
+                                        TextColor="White"
+                                        FontSize="16"
+                                        FontAttributes="Bold"
+                                        FontFamily="OpenSansSemibold"
+                                        CornerRadius="8"
+                                        HeightRequest="50"
+                                        HorizontalOptions="FillAndExpand">
+                                    <Button.Shadow>
+                                        <Shadow Brush="{StaticResource BlueLineMedium}"
+                                                Offset="0,4"
+                                                Radius="8"
+                                                Opacity="0.3" />
+                                    </Button.Shadow>
+                                </Button>
+                            </HorizontalStackLayout>
+
+                            <!-- Loading Indicator -->
+                            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                               IsVisible="{Binding IsLoading}"
+                                               Color="{StaticResource BlueLineMedium}"
+                                               Margin="0,16,0,0"
+                                               HeightRequest="24" />
+                        </VerticalStackLayout>
+                    </ScrollView>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Edit Client Modal -->
+        <Grid Grid.Row="0"
+              Grid.Column="0"
+              IsVisible="{Binding IsEditModalVisible}"
+              BackgroundColor="#80000000"
+              ZIndex="9999"
+              InputTransparent="False">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnEditModalBackgroundTapped" />
+            </Grid.GestureRecognizers>
+            <Border BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="0"
+                    WidthRequest="600"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    InputTransparent="False">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+                <Border.Shadow>
+                    <Shadow Brush="Black"
+                            Offset="0,8"
+                            Radius="24"
+                            Opacity="0.3" />
+                </Border.Shadow>
+                <Grid RowDefinitions="Auto,*">
+                    <!-- Modal Header -->
+                    <Border Grid.Row="0"
+                            BackgroundColor="{StaticResource BlueLineMedium}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 16,16,0,0"
+                            Padding="25,20">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0"
+                                   Text="Edit Client"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   FontFamily="OpenSansSemibold"
+                                   VerticalOptions="Center" />
+                            <Border Grid.Column="1"
+                                    BackgroundColor="Transparent"
+                                    StrokeThickness="1"
+                                    Stroke="White"
+                                    StrokeShape="RoundRectangle 20"
+                                    WidthRequest="40"
+                                    HeightRequest="40"
+                                    Padding="0">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CloseEditModalCommand}" />
+                                </Border.GestureRecognizers>
+                                <Label Text="✕"
+                                       FontSize="18"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Modal Content -->
+                    <ScrollView Grid.Row="1"
+                                VerticalScrollBarVisibility="Never">
+                        <VerticalStackLayout Padding="30"
+                                             Spacing="20">
+                            <!-- Full Name -->
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Full Name"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Border StrokeThickness="1"
+                                        Stroke="{StaticResource Gray300}"
+                                        BackgroundColor="White"
+                                        Padding="0"
+                                        StrokeShape="RoundRectangle 8"
+                                        HeightRequest="50">
+                                    <Entry Text="{Binding EditFullName}"
+                                           Placeholder="Enter full name"
+                                           BackgroundColor="Transparent"
+                                           TextColor="{StaticResource Gray900}"
+                                           PlaceholderColor="{StaticResource Gray400}"
+                                           FontSize="16"
+                                           VerticalOptions="Center"
+                                           Margin="16,0" />
+                                </Border>
+                                <Label Text="{Binding EditFullNameError}"
+                                       TextColor="#FCA5A5"
+                                       FontSize="12"
+                                       Margin="4,0,0,0"
+                                       IsVisible="{Binding EditFullNameError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                            </VerticalStackLayout>
+
+                            <!-- Email -->
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Email"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Border StrokeThickness="1"
+                                        Stroke="{StaticResource Gray300}"
+                                        BackgroundColor="White"
+                                        Padding="0"
+                                        StrokeShape="RoundRectangle 8"
+                                        HeightRequest="50">
+                                    <Entry Text="{Binding EditEmail}"
+                                           Placeholder="Enter email address"
+                                           Keyboard="Email"
+                                           BackgroundColor="Transparent"
+                                           TextColor="{StaticResource Gray900}"
+                                           PlaceholderColor="{StaticResource Gray400}"
+                                           FontSize="16"
+                                           VerticalOptions="Center"
+                                           Margin="16,0" />
+                                </Border>
+                                <Label Text="{Binding EditEmailError}"
+                                       TextColor="#FCA5A5"
+                                       FontSize="12"
+                                       Margin="4,0,0,0"
+                                       IsVisible="{Binding EditEmailError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                            </VerticalStackLayout>
+
+                            <!-- Contact Number -->
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Contact Number"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Border StrokeThickness="1"
+                                        Stroke="{StaticResource Gray300}"
+                                        BackgroundColor="White"
+                                        Padding="0"
+                                        StrokeShape="RoundRectangle 8"
+                                        HeightRequest="50">
+                                    <Entry Text="{Binding EditContactNumber}"
+                                           Placeholder="Enter contact number"
+                                           Keyboard="Telephone"
+                                           BackgroundColor="Transparent"
+                                           TextColor="{StaticResource Gray900}"
+                                           PlaceholderColor="{StaticResource Gray400}"
+                                           FontSize="16"
+                                           VerticalOptions="Center"
+                                           Margin="16,0" />
+                                </Border>
+                                <Label Text="{Binding EditContactNumberError}"
+                                       TextColor="#FCA5A5"
+                                       FontSize="12"
+                                       Margin="4,0,0,0"
+                                       IsVisible="{Binding EditContactNumberError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                            </VerticalStackLayout>
+
+                            <!-- Address -->
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Address"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Border StrokeThickness="1"
+                                        Stroke="{StaticResource Gray300}"
+                                        BackgroundColor="White"
+                                        Padding="0"
+                                        StrokeShape="RoundRectangle 8"
+                                        HeightRequest="50">
+                                    <Entry Text="{Binding EditAddress}"
+                                           Placeholder="Enter full address"
+                                           BackgroundColor="Transparent"
+                                           TextColor="{StaticResource Gray900}"
+                                           PlaceholderColor="{StaticResource Gray400}"
+                                           FontSize="16"
+                                           VerticalOptions="Center"
+                                           Margin="16,0" />
+                                </Border>
+                                <Label Text="{Binding EditAddressError}"
+                                       TextColor="#FCA5A5"
+                                       FontSize="12"
+                                       Margin="4,0,0,0"
+                                       IsVisible="{Binding EditAddressError, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                            </VerticalStackLayout>
+
+                            <!-- Error Message -->
+                            <Label Text="{Binding ErrorMessage}"
+                                   TextColor="#FCA5A5"
+                                   FontSize="14"
+                                   IsVisible="{Binding ErrorMessage, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+
+                            <!-- Action Buttons -->
+                            <HorizontalStackLayout Spacing="12"
+                                                   Margin="0,10,0,0">
+                                <Button Text="Cancel"
+                                        Command="{Binding CloseEditModalCommand}"
+                                        BackgroundColor="{StaticResource Gray200}"
+                                        TextColor="{StaticResource Gray700}"
+                                        FontSize="16"
+                                        FontAttributes="Bold"
+                                        FontFamily="OpenSansSemibold"
+                                        CornerRadius="8"
+                                        HeightRequest="50"
+                                        HorizontalOptions="FillAndExpand" />
+                                <Button Text="Save Changes"
+                                        Command="{Binding SaveEditClientCommand}"
+                                        IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"
+                                        BackgroundColor="{StaticResource BlueLineMedium}"
+                                        TextColor="White"
+                                        FontSize="16"
+                                        FontAttributes="Bold"
+                                        FontFamily="OpenSansSemibold"
+                                        CornerRadius="8"
+                                        HeightRequest="50"
+                                        HorizontalOptions="FillAndExpand">
+                                    <Button.Shadow>
+                                        <Shadow Brush="{StaticResource BlueLineMedium}"
+                                                Offset="0,4"
+                                                Radius="8"
+                                                Opacity="0.3" />
+                                    </Button.Shadow>
+                                </Button>
+                            </HorizontalStackLayout>
+
+                            <!-- Loading Indicator -->
+                            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                               IsVisible="{Binding IsLoading}"
+                                               Color="{StaticResource BlueLineMedium}"
+                                               Margin="0,16,0,0"
+                                               HeightRequest="24" />
+                        </VerticalStackLayout>
+                    </ScrollView>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Delete Confirmation Modal -->
+        <Grid Grid.Row="0"
+              Grid.Column="0"
+              IsVisible="{Binding IsDeleteConfirmModalVisible}"
+              BackgroundColor="#80000000"
+              ZIndex="10000"
+              InputTransparent="False">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnDeleteModalBackgroundTapped" />
+            </Grid.GestureRecognizers>
+            <Border BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="0"
+                    WidthRequest="400"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    InputTransparent="False">
+                <Border.Shadow>
+                    <Shadow Brush="Black"
+                            Offset="0,8"
+                            Radius="24"
+                            Opacity="0.3" />
+                </Border.Shadow>
+                <VerticalStackLayout Padding="30"
+                                     Spacing="20">
+                    <Label Text="Confirm Action"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Gray900}"
+                           FontFamily="OpenSansSemibold"
+                           HorizontalOptions="Center" />
+                    <Label Text="{Binding DeleteConfirmMessageText}"
+                           FontSize="16"
+                           TextColor="{StaticResource Gray700}"
+                           FontFamily="OpenSansRegular"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           LineBreakMode="WordWrap" />
+                    <HorizontalStackLayout Spacing="12"
+                                           Margin="0,10,0,0">
+                        <Button Text="Cancel"
+                                Command="{Binding CancelDeleteCommand}"
+                                BackgroundColor="{StaticResource Gray200}"
+                                TextColor="{StaticResource Gray700}"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                FontFamily="OpenSansSemibold"
+                                CornerRadius="8"
+                                HeightRequest="45"
+                                HorizontalOptions="FillAndExpand" />
+                        <Button Text="Confirm"
+                                Command="{Binding ConfirmDeleteCommand}"
+                                BackgroundColor="{StaticResource BlueLineMedium}"
+                                TextColor="White"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                FontFamily="OpenSansSemibold"
+                                CornerRadius="8"
+                                HeightRequest="45"
+                                HorizontalOptions="FillAndExpand">
+                            <Button.Shadow>
+                                <Shadow Brush="{StaticResource BlueLineMedium}"
+                                        Offset="0,4"
+                                        Radius="8"
+                                        Opacity="0.3" />
+                            </Button.Shadow>
+                        </Button>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- Success Modal -->
+        <Grid Grid.Row="0"
+              Grid.Column="0"
+              IsVisible="{Binding IsSuccessModalVisible}"
+              BackgroundColor="#80000000"
+              ZIndex="10001"
+              InputTransparent="False">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnSuccessModalBackgroundTapped" />
+            </Grid.GestureRecognizers>
+            <Border BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="0"
+                    WidthRequest="350"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    InputTransparent="False">
+                <Border.Shadow>
+                    <Shadow Brush="Black"
+                            Offset="0,8"
+                            Radius="24"
+                            Opacity="0.3" />
+                </Border.Shadow>
+                <VerticalStackLayout Padding="30"
+                                     Spacing="20">
+                    <Border BackgroundColor="#10B981"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 50"
+                            WidthRequest="60"
+                            HeightRequest="60"
+                            HorizontalOptions="Center">
+                        <Label Text="✓"
+                               FontSize="32"
+                               TextColor="White"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+                    <Label Text="{Binding SuccessModalMessage}"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Gray900}"
+                           FontFamily="OpenSansSemibold"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <converters:IsStringNotNullOrEmptyConverter x:Key="IsStringNotNullOrEmptyConverter" />
+            <converters:InvertedBoolConverter x:Key="InvertedBoolConverter" />
+        </ResourceDictionary>
+    </ContentView.Resources>
+</ContentView>
+
