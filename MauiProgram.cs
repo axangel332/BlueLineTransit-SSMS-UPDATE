@@ -1,9 +1,8 @@
-﻿using Microsoft.Extensions.Logging;
-using BlueLineTransit_FinalProject.Services;
-using BlueLineTransit_FinalProject.ViewModels;
+﻿using Microsoft.Maui;
 using Microsoft.Maui.Hosting;
-using SkiaSharp.Views.Maui.Controls.Hosting;
-using LiveChartsCore.SkiaSharpView.Maui;
+using BlueLineTransit_FinalProject.ViewModels;
+using BlueLineTransit_FinalProject.Views;
+using BlueLineTransit_FinalProject.Services;
 
 namespace BlueLineTransit_FinalProject
 {
@@ -14,28 +13,32 @@ namespace BlueLineTransit_FinalProject
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
-                .UseSkiaSharp()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-#if DEBUG
-    		builder.Logging.AddDebug();
-#endif
-
-            // Register Services
+            // Register services
             builder.Services.AddSingleton<DatabaseService>();
 
-            // Register ViewModels
+            // Register pages and viewmodels
+            builder.Services.AddTransient<MainLayoutPage>();
+            builder.Services.AddTransient<LoginPage>();
+            builder.Services.AddTransient<DashboardPage>();
+            builder.Services.AddTransient<ManageUsersPage>();
+            builder.Services.AddTransient<ManageDriversPage>();
+            builder.Services.AddTransient<ManageVehiclesPage>();
+            builder.Services.AddTransient<ManageClientsPage>();
+            builder.Services.AddTransient<ManageTransactionsPage>();
+
+            builder.Services.AddTransient<DashboardViewModel>();
             builder.Services.AddTransient<LoginViewModel>();
             builder.Services.AddTransient<ManageUsersViewModel>();
-
-            // Register Pages
-            builder.Services.AddTransient<LoginPage>();
-            builder.Services.AddTransient<MainLayoutPage>();
-            builder.Services.AddTransient<Views.ManageUsersPage>();
+            builder.Services.AddTransient<ManageDriversViewModel>();
+            builder.Services.AddTransient<ManageVehiclesViewModel>();
+            builder.Services.AddTransient<ManageClientsViewModel>();
+            builder.Services.AddTransient<ManageTransactionsViewModel>();
 
             return builder.Build();
         }

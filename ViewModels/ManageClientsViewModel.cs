@@ -1,8 +1,8 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using BlueLineTransit_FinalProject.Services;
 using BlueLineTransit_FinalProject.Models;
 using Microsoft.Maui.ApplicationModel;
+using BlueLineTransit_FinalProject.Services;
 
 namespace BlueLineTransit_FinalProject.ViewModels
 {
@@ -113,7 +113,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
         public ManageClientsViewModel(DatabaseService databaseService)
         {
             _databaseService = databaseService;
-            Task.Run(async () => await LoadClients()); // Load clients asynchronously
+            Task.Run(async () => await LoadClients());
         }
 
         partial void OnSearchTextChanged(string value)
@@ -230,7 +230,6 @@ namespace BlueLineTransit_FinalProject.ViewModels
             EditAddressError = string.Empty;
             ErrorMessage = string.Empty;
 
-            // Ensure we're on the main thread
             MainThread.BeginInvokeOnMainThread(() =>
             {
                 IsEditModalVisible = true;
@@ -299,7 +298,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
             // Check if email is being changed and if it already exists
             if (EditEmail != SelectedClientForEdit.Email)
             {
-                var existingClient = Clients.FirstOrDefault(c => c.Email == EditEmail && c.Id != SelectedClientForEdit.Id);
+                var existingClient = Clients.FirstOrDefault(c => c.Email == EditEmail && c.ClientId != SelectedClientForEdit.ClientId);
                 if (existingClient != null)
                 {
                     EditEmailError = "This email is already in use";
@@ -358,8 +357,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
 
             ClientToDelete = client;
             DeleteConfirmMessageText = $"Are you sure you want to delete client {client.FullName}? This action cannot be undone.";
-            
-            // Ensure we're on the main thread
+
             MainThread.BeginInvokeOnMainThread(() =>
             {
                 IsDeleteConfirmModalVisible = true;
@@ -373,18 +371,18 @@ namespace BlueLineTransit_FinalProject.ViewModels
 
             try
             {
-                var success = await _databaseService.DeleteClientAsync(ClientToDelete.Id);
+                var success = await _databaseService.DeleteClientAsync(ClientToDelete.ClientId);
                 if (success)
                 {
                     IsDeleteConfirmModalVisible = false;
                     ClientToDelete = null;
-                    
+
                     // Show success modal
                     SuccessModalMessage = "Client deleted successfully";
                     IsSuccessModalVisible = true;
-                    
+
                     await LoadClients();
-                    
+
                     // Auto-hide success modal after 3 seconds
                     await Task.Delay(3000);
                     IsSuccessModalVisible = false;
@@ -450,9 +448,8 @@ namespace BlueLineTransit_FinalProject.ViewModels
         {
             try
             {
-                var allClients = await _databaseService.GetAllClientsAsync();
-                
-                // Update on main thread to ensure UI updates properly
+                var allClients = await _databaseService.GetClientsAsync();
+
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
                     Clients = allClients;
@@ -481,4 +478,3 @@ namespace BlueLineTransit_FinalProject.ViewModels
         }
     }
 }
-

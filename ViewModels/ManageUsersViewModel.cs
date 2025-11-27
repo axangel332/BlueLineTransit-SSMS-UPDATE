@@ -2,12 +2,14 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using BlueLineTransit_FinalProject.Services;
 using BlueLineTransit_FinalProject.Models;
+using Microsoft.Maui.ApplicationModel;
+using BlueLineTransit_FinalProject.Services;
 
 namespace BlueLineTransit_FinalProject.ViewModels
 {
     public partial class ManageUsersViewModel : ObservableObject
     {
-        private readonly DatabaseService _databaseService;
+        private readonly BlueLineTransit_FinalProject.Services.DatabaseService _databaseService;
 
         [ObservableProperty]
         private string fullName = string.Empty;
@@ -99,7 +101,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
         [ObservableProperty]
         private string editConfirmPasswordError = string.Empty;
 
-        public List<string> Roles { get; } = new() { "Staff", "Dispatcher" };
+        public List<string> Roles { get; } = new() { "Staff", "Dispatcher", "Admin" };
 
         public List<string> Statuses { get; } = new() { "Active", "Archived" };
 
@@ -145,9 +147,9 @@ namespace BlueLineTransit_FinalProject.ViewModels
                 PasswordError = "Password is required";
                 isValid = false;
             }
-            else if (Password.Length < 12)
+            else if (Password.Length < 6)
             {
-                PasswordError = "Password must be at least 12 characters";
+                PasswordError = "Password must be at least 6 characters";
                 isValid = false;
             }
 
@@ -211,13 +213,6 @@ namespace BlueLineTransit_FinalProject.ViewModels
         public void EditUserCommand(User user)
         {
             if (user == null) return;
-
-            // Prevent editing admin accounts
-            if (user.Role == "Admin")
-            {
-                ErrorMessage = "Cannot edit admin accounts";
-                return;
-            }
 
             SelectedUserForEdit = user;
             EditFullName = user.FullName;
@@ -293,7 +288,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
             // Check if email is being changed and if it already exists
             if (EditEmail != SelectedUserForEdit.Email)
             {
-                var existingUser = Users.FirstOrDefault(u => u.Email == EditEmail && u.Id != SelectedUserForEdit.Id);
+                var existingUser = Users.FirstOrDefault(u => u.Email == EditEmail && u.UserId != SelectedUserForEdit.UserId);
                 if (existingUser != null)
                 {
                     EditEmailError = "This email is already in use";
@@ -329,10 +324,10 @@ namespace BlueLineTransit_FinalProject.ViewModels
                 SelectedUserForEdit.Role = EditSelectedRole;
                 SelectedUserForEdit.Status = EditSelectedStatus;
 
-                // Update password if provided
+                // Update password if provided (DatabaseService will hash it)
                 if (!string.IsNullOrWhiteSpace(EditPassword))
                 {
-                    SelectedUserForEdit.Password = HashPassword(EditPassword);
+                    SelectedUserForEdit.Password = EditPassword; // Will be hashed in DatabaseService
                 }
 
                 var success = await _databaseService.UpdateUserAsync(SelectedUserForEdit);
@@ -366,28 +361,15 @@ namespace BlueLineTransit_FinalProject.ViewModels
             }
         }
 
-        private string HashPassword(string password)
-        {
-            // Simple hash for demo purposes - in production, use proper hashing like BCrypt or Argon2
-            return Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(password));
-        }
-
         [RelayCommand]
         public void ShowArchiveConfirmModalCommand(User user)
         {
             if (user == null) return;
 
-            // Prevent archiving admin accounts
-            if (user.Role == "Admin")
-            {
-                ErrorMessage = "Cannot archive admin accounts";
-                return;
-            }
-
             UserToArchive = user;
             var action = user.Status == "Active" ? "archive" : "activate";
             ArchiveConfirmMessageText = $"Are you sure you want to {action} this user?";
-            
+
             // Ensure we're on the main thread
             MainThread.BeginInvokeOnMainThread(() =>
             {
@@ -403,18 +385,18 @@ namespace BlueLineTransit_FinalProject.ViewModels
             try
             {
                 var newStatus = UserToArchive.Status == "Active" ? "Archived" : "Active";
-                var success = await _databaseService.UpdateUserStatusAsync(UserToArchive.Id, newStatus);
+                var success = await _databaseService.UpdateUserStatusAsync(UserToArchive.UserId, newStatus);
                 if (success)
                 {
                     IsArchiveConfirmModalVisible = false;
                     UserToArchive = null;
-                    
+
                     // Show success modal
                     SuccessModalMessage = $"User {(newStatus == "Archived" ? "archived" : "activated")} successfully";
                     IsSuccessModalVisible = true;
-                    
+
                     await LoadUsers();
-                    
+
                     // Auto-hide success modal after 3 seconds
                     await Task.Delay(3000);
                     IsSuccessModalVisible = false;
@@ -447,19 +429,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
             try
             {
                 var allUsers = await _databaseService.GetAllUsersAsync();
-                
-                // Ensure all users have UserId
-                foreach (var user in allUsers)
-                {
-                    if (string.IsNullOrEmpty(user.UserId))
-                    {
-                        // Generate User ID based on Id
-                        user.UserId = $"USR-{user.Id:D3}";
-                        // Update in database
-                        await _databaseService.UpdateUserAsync(user);
-                    }
-                }
-                
+
                 // Update on main thread to ensure UI updates properly
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
@@ -489,4 +459,3 @@ namespace BlueLineTransit_FinalProject.ViewModels
         }
     }
 }
-

@@ -3,12 +3,13 @@ using CommunityToolkit.Mvvm.Input;
 using BlueLineTransit_FinalProject.Services;
 using BlueLineTransit_FinalProject.Models;
 using Microsoft.Maui.ApplicationModel;
+using BlueLineTransit_FinalProject.Services;
 
 namespace BlueLineTransit_FinalProject.ViewModels
 {
     public partial class ManageDriversViewModel : ObservableObject
     {
-        private readonly DatabaseService _databaseService;
+        private readonly BlueLineTransit_FinalProject.Services.DatabaseService _databaseService;
 
         [ObservableProperty]
         private string name = string.Empty;
@@ -80,7 +81,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
         private DateTime editHiredDate = DateTime.Now;
 
         [ObservableProperty]
-        private string editSelectedStatus = "Active";
+        private string editSelectedStatus = "available";
 
         [ObservableProperty]
         private string editNameError = string.Empty;
@@ -91,7 +92,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
         [ObservableProperty]
         private string editPhoneError = string.Empty;
 
-        public List<string> Statuses { get; } = new() { "Active", "On Leave", "Archived" };
+        public List<string> Statuses { get; } = new() { "available", "on leave", "archived" };
 
         public List<Driver> FilteredDrivers
         {
@@ -101,10 +102,10 @@ namespace BlueLineTransit_FinalProject.ViewModels
                     return Drivers;
 
                 return Drivers.Where(d =>
-                    d.Name.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
-                    d.DriverId.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                    d.FullName.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
                     d.LicenseNumber.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
-                    d.Phone.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
+                    d.ContactNumber.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                    d.Address.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
                 ).ToList();
             }
         }
@@ -210,9 +211,9 @@ namespace BlueLineTransit_FinalProject.ViewModels
             if (driver == null) return;
 
             SelectedDriverForEdit = driver;
-            EditName = driver.Name;
+            EditName = driver.FullName;
             EditLicenseNumber = driver.LicenseNumber;
-            EditPhone = driver.Phone;
+            EditPhone = driver.ContactNumber;
             EditHiredDate = driver.HiredDate;
             EditSelectedStatus = driver.Status;
 
@@ -238,7 +239,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
             EditLicenseNumber = string.Empty;
             EditPhone = string.Empty;
             EditHiredDate = DateTime.Now;
-            EditSelectedStatus = "Active";
+            EditSelectedStatus = "available";
             EditNameError = string.Empty;
             EditLicenseNumberError = string.Empty;
             EditPhoneError = string.Empty;
@@ -284,7 +285,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
             // Check if license number is being changed and if it already exists
             if (EditLicenseNumber != SelectedDriverForEdit.LicenseNumber)
             {
-                var existingDriver = Drivers.FirstOrDefault(d => d.LicenseNumber == EditLicenseNumber && d.Id != SelectedDriverForEdit.Id);
+                var existingDriver = Drivers.FirstOrDefault(d => d.LicenseNumber == EditLicenseNumber && d.DriverId != SelectedDriverForEdit.DriverId);
                 if (existingDriver != null)
                 {
                     EditLicenseNumberError = "This license number is already in use";
@@ -300,9 +301,9 @@ namespace BlueLineTransit_FinalProject.ViewModels
                 IsLoading = true;
 
                 // Update driver properties
-                SelectedDriverForEdit.Name = EditName;
+                SelectedDriverForEdit.FullName = EditName;
                 SelectedDriverForEdit.LicenseNumber = EditLicenseNumber;
-                SelectedDriverForEdit.Phone = EditPhone;
+                SelectedDriverForEdit.ContactNumber = EditPhone;
                 SelectedDriverForEdit.HiredDate = EditHiredDate;
                 SelectedDriverForEdit.Status = EditSelectedStatus;
 
@@ -343,9 +344,9 @@ namespace BlueLineTransit_FinalProject.ViewModels
             if (driver == null) return;
 
             DriverToArchive = driver;
-            var action = driver.Status == "Active" ? "archive" : driver.Status == "On Leave" ? "archive" : "activate";
+            var action = driver.Status == "available" ? "archive" : driver.Status == "on leave" ? "archive" : "activate";
             ArchiveConfirmMessageText = $"Are you sure you want to {action} this driver?";
-            
+
             // Ensure we're on the main thread
             MainThread.BeginInvokeOnMainThread(() =>
             {
@@ -360,19 +361,19 @@ namespace BlueLineTransit_FinalProject.ViewModels
 
             try
             {
-                var newStatus = DriverToArchive.Status == "Active" || DriverToArchive.Status == "On Leave" ? "Archived" : "Active";
-                var success = await _databaseService.UpdateDriverStatusAsync(DriverToArchive.Id, newStatus);
+                var newStatus = DriverToArchive.Status == "available" || DriverToArchive.Status == "on leave" ? "archived" : "available";
+                var success = await _databaseService.UpdateDriverStatusAsync(DriverToArchive.DriverId, newStatus);
                 if (success)
                 {
                     IsArchiveConfirmModalVisible = false;
                     DriverToArchive = null;
-                    
+
                     // Show success modal
-                    SuccessModalMessage = $"Driver {(newStatus == "Archived" ? "archived" : "activated")} successfully";
+                    SuccessModalMessage = $"Driver {(newStatus == "archived" ? "archived" : "activated")} successfully";
                     IsSuccessModalVisible = true;
-                    
+
                     await LoadDrivers();
-                    
+
                     // Auto-hide success modal after 3 seconds
                     await Task.Delay(3000);
                     IsSuccessModalVisible = false;
@@ -405,19 +406,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
             try
             {
                 var allDrivers = await _databaseService.GetAllDriversAsync();
-                
-                // Ensure all drivers have DriverId
-                foreach (var driver in allDrivers)
-                {
-                    if (string.IsNullOrEmpty(driver.DriverId))
-                    {
-                        // Generate Driver ID based on Id
-                        driver.DriverId = $"DRV-{driver.Id:D3}";
-                        // Update in database
-                        await _databaseService.UpdateDriverAsync(driver);
-                    }
-                }
-                
+
                 // Update on main thread to ensure UI updates properly
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
@@ -472,4 +461,3 @@ namespace BlueLineTransit_FinalProject.ViewModels
         }
     }
 }
-

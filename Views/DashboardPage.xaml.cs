@@ -1,5 +1,4 @@
 using BlueLineTransit_FinalProject.ViewModels;
-using BlueLineTransit_FinalProject.Services;
 
 namespace BlueLineTransit_FinalProject.Views
 {
@@ -7,16 +6,14 @@ namespace BlueLineTransit_FinalProject.Views
     {
         private DashboardViewModel? _viewModel;
 
-        public DashboardPage()
+        public DashboardPage(DashboardViewModel viewModel)
         {
             InitializeComponent();
-            var databaseService = Application.Current?.Handler?.MauiContext?.Services.GetService<DatabaseService>();
-            if (databaseService == null)
-            {
-                throw new InvalidOperationException("DatabaseService not found");
-            }
-            _viewModel = new DashboardViewModel(databaseService);
+            _viewModel = viewModel;
             BindingContext = _viewModel;
+
+            // Initialize tab styles after viewmodel is set
+            UpdateTabStyles(_viewModel.SelectedTab);
         }
 
         private void OnDriverPerformanceTabTapped(object sender, EventArgs e)
@@ -69,4 +66,3 @@ namespace BlueLineTransit_FinalProject.Views
         }
     }
 }
-

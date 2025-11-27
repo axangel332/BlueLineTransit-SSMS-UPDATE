@@ -3,12 +3,13 @@ using CommunityToolkit.Mvvm.Input;
 using BlueLineTransit_FinalProject.Services;
 using BlueLineTransit_FinalProject.Models;
 using Microsoft.Maui.ApplicationModel;
+using BlueLineTransit_FinalProject.Services;
 
 namespace BlueLineTransit_FinalProject.ViewModels
 {
     public partial class ManageVehiclesViewModel : ObservableObject
     {
-        private readonly DatabaseService _databaseService;
+        private readonly BlueLineTransit_FinalProject.Services.DatabaseService _databaseService;
 
         [ObservableProperty]
         private string plateNumber = string.Empty;
@@ -86,7 +87,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
         private DateTime editLastMaintenance = DateTime.Now;
 
         [ObservableProperty]
-        private string editSelectedStatus = "Active";
+        private string editSelectedStatus = "available";
 
         [ObservableProperty]
         private string editPlateNumberError = string.Empty;
@@ -99,7 +100,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
 
         public List<string> Types { get; } = new() { "Van", "Truck", "Car", "Motorcycle" };
 
-        public List<string> Statuses { get; } = new() { "Active", "Maintenance", "Archived" };
+        public List<string> Statuses { get; } = new() { "available", "maintenance", "archived" };
 
         public List<Vehicle> FilteredVehicles
         {
@@ -109,7 +110,6 @@ namespace BlueLineTransit_FinalProject.ViewModels
                     return Vehicles;
 
                 return Vehicles.Where(v =>
-                    v.VehicleId.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
                     v.PlateNumber.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
                     v.Model.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
                     v.Type.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
@@ -176,10 +176,10 @@ namespace BlueLineTransit_FinalProject.ViewModels
                 IsLoading = true;
 
                 var success = await _databaseService.CreateVehicleAsync(
-                    PlateNumber, 
-                    Model, 
-                    SelectedType, 
-                    int.Parse(Capacity), 
+                    PlateNumber,
+                    Model,
+                    SelectedType,
+                    int.Parse(Capacity),
                     LastMaintenance);
 
                 if (success)
@@ -228,7 +228,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
             EditModel = vehicle.Model;
             EditSelectedType = vehicle.Type;
             EditCapacity = vehicle.Capacity.ToString();
-            EditLastMaintenance = vehicle.LastMaintenance;
+            EditLastMaintenance = vehicle.LastMaintenance ?? DateTime.Now;
             EditSelectedStatus = vehicle.Status;
 
             // Clear errors
@@ -254,7 +254,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
             EditSelectedType = "Van";
             EditCapacity = string.Empty;
             EditLastMaintenance = DateTime.Now;
-            EditSelectedStatus = "Active";
+            EditSelectedStatus = "available";
             EditPlateNumberError = string.Empty;
             EditModelError = string.Empty;
             EditCapacityError = string.Empty;
@@ -300,7 +300,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
             // Check if plate number is being changed and if it already exists
             if (EditPlateNumber != SelectedVehicleForEdit.PlateNumber)
             {
-                var existingVehicle = Vehicles.FirstOrDefault(v => v.PlateNumber == EditPlateNumber && v.Id != SelectedVehicleForEdit.Id);
+                var existingVehicle = Vehicles.FirstOrDefault(v => v.PlateNumber == EditPlateNumber && v.VehicleId != SelectedVehicleForEdit.VehicleId);
                 if (existingVehicle != null)
                 {
                     EditPlateNumberError = "This plate number is already in use";
@@ -319,7 +319,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
                 SelectedVehicleForEdit.PlateNumber = EditPlateNumber;
                 SelectedVehicleForEdit.Model = EditModel;
                 SelectedVehicleForEdit.Type = EditSelectedType;
-                SelectedVehicleForEdit.Capacity = int.Parse(EditCapacity);
+                SelectedVehicleForEdit.Capacity = decimal.Parse(EditCapacity);
                 SelectedVehicleForEdit.LastMaintenance = EditLastMaintenance;
                 SelectedVehicleForEdit.Status = EditSelectedStatus;
 
@@ -360,8 +360,8 @@ namespace BlueLineTransit_FinalProject.ViewModels
             if (vehicle == null) return;
 
             VehicleToDelete = vehicle;
-            DeleteConfirmMessageText = $"Are you sure you want to delete vehicle {vehicle.VehicleId} ({vehicle.PlateNumber})? This action cannot be undone.";
-            
+            DeleteConfirmMessageText = $"Are you sure you want to delete vehicle {vehicle.PlateNumber}? This action cannot be undone.";
+
             // Ensure we're on the main thread
             MainThread.BeginInvokeOnMainThread(() =>
             {
@@ -376,18 +376,18 @@ namespace BlueLineTransit_FinalProject.ViewModels
 
             try
             {
-                var success = await _databaseService.DeleteVehicleAsync(VehicleToDelete.Id);
+                var success = await _databaseService.DeleteVehicleAsync(VehicleToDelete.VehicleId);
                 if (success)
                 {
                     IsDeleteConfirmModalVisible = false;
                     VehicleToDelete = null;
-                    
+
                     // Show success modal
                     SuccessModalMessage = "Vehicle deleted successfully";
                     IsSuccessModalVisible = true;
-                    
+
                     await LoadVehicles();
-                    
+
                     // Auto-hide success modal after 3 seconds
                     await Task.Delay(3000);
                     IsSuccessModalVisible = false;
@@ -454,19 +454,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
             try
             {
                 var allVehicles = await _databaseService.GetAllVehiclesAsync();
-                
-                // Ensure all vehicles have VehicleId
-                foreach (var vehicle in allVehicles)
-                {
-                    if (string.IsNullOrEmpty(vehicle.VehicleId))
-                    {
-                        // Generate Vehicle ID based on Id
-                        vehicle.VehicleId = $"VH-{vehicle.Id:D3}";
-                        // Update in database
-                        await _databaseService.UpdateVehicleAsync(vehicle);
-                    }
-                }
-                
+
                 // Update on main thread to ensure UI updates properly
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
@@ -483,4 +471,3 @@ namespace BlueLineTransit_FinalProject.ViewModels
         }
     }
 }
-

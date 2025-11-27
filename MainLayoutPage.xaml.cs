@@ -1,6 +1,8 @@
 using BlueLineTransit_FinalProject.Views;
 using BlueLineTransit_FinalProject.ViewModels;
 using BlueLineTransit_FinalProject.Services;
+using Microsoft.Maui.Controls;
+using BlueLineTransit_FinalProject.Services;
 
 namespace BlueLineTransit_FinalProject
 {
@@ -18,19 +20,19 @@ namespace BlueLineTransit_FinalProject
         {
             // Load dashboard content after page is loaded
             this.Loaded += OnPageLoaded;
-            
+
             // Also try immediately
             if (this.IsLoaded)
             {
                 LoadDashboardNow();
             }
         }
-        
+
         private void OnPageLoaded(object? sender, EventArgs e)
         {
             LoadDashboardNow();
         }
-        
+
         private void LoadDashboardNow()
         {
             Dispatcher.Dispatch(() =>
@@ -38,27 +40,24 @@ namespace BlueLineTransit_FinalProject
                 try
                 {
                     ContentArea.Children.Clear();
-                    
-                    // Create dashboard view (now a ContentView, can be added directly to Grid)
-                    var dashboardView = new Views.DashboardPage();
+
+                    // Create dashboard view with DatabaseService dependency
+                    var databaseService = GetDatabaseService();
+                    if (databaseService == null)
+                    {
+                        throw new InvalidOperationException("DatabaseService not found");
+                    }
+
+                    var viewModel = new DashboardViewModel(databaseService);
+                    var dashboardView = new DashboardPage(viewModel);
                     ContentArea.Children.Add(dashboardView);
-                    
+
                     _currentView = dashboardView;
                     UpdateNavigationHighlight("Dashboard");
                 }
                 catch (Exception ex)
                 {
-                    ContentArea.Children.Clear();
-                    ContentArea.Children.Add(new Label 
-                    { 
-                        Text = $"Error loading dashboard: {ex.Message}",
-                        FontSize = 12,
-                        TextColor = Colors.Red,
-                        HorizontalOptions = LayoutOptions.Center,
-                        VerticalOptions = LayoutOptions.Center,
-                        Margin = new Thickness(20),
-                        HorizontalTextAlignment = TextAlignment.Center
-                    });
+                    ShowError($"Error loading dashboard: {ex.Message}");
                 }
             });
         }
@@ -82,38 +81,26 @@ namespace BlueLineTransit_FinalProject
                 try
                 {
                     ContentArea.Children.Clear();
-                    
-                    // Get services from DI container
-                    var databaseService = Application.Current?.Handler?.MauiContext?.Services.GetService<Services.DatabaseService>();
+
+                    var databaseService = GetDatabaseService();
                     if (databaseService == null)
                     {
                         throw new InvalidOperationException("DatabaseService not found");
                     }
-                    
-                    var viewModel = new ViewModels.ManageUsersViewModel(databaseService);
-                    var manageUsersView = new Views.ManageUsersPage(viewModel);
-                    
+
+                    var viewModel = new ManageUsersViewModel(databaseService);
+                    var manageUsersView = new ManageUsersPage(viewModel);
+
                     // Ensure the ContentView fills the available space
                     manageUsersView.HorizontalOptions = LayoutOptions.FillAndExpand;
                     manageUsersView.VerticalOptions = LayoutOptions.FillAndExpand;
-                    
+
                     ContentArea.Children.Add(manageUsersView);
-                    
                     _currentView = manageUsersView;
                 }
                 catch (Exception ex)
                 {
-                    ContentArea.Children.Clear();
-                    ContentArea.Children.Add(new Label 
-                    { 
-                        Text = $"Error loading manage users: {ex.Message}",
-                        FontSize = 12,
-                        TextColor = Colors.Red,
-                        HorizontalOptions = LayoutOptions.Center,
-                        VerticalOptions = LayoutOptions.Center,
-                        Margin = new Thickness(20),
-                        HorizontalTextAlignment = TextAlignment.Center
-                    });
+                    ShowError($"Error loading manage users: {ex.Message}");
                 }
             });
         }
@@ -131,38 +118,25 @@ namespace BlueLineTransit_FinalProject
                 try
                 {
                     ContentArea.Children.Clear();
-                    
-                    // Get services from DI container
-                    var databaseService = Application.Current?.Handler?.MauiContext?.Services.GetService<Services.DatabaseService>();
+
+                    var databaseService = GetDatabaseService();
                     if (databaseService == null)
                     {
                         throw new InvalidOperationException("DatabaseService not found");
                     }
-                    
-                    var viewModel = new ViewModels.ManageDriversViewModel(databaseService);
-                    var manageDriversView = new Views.ManageDriversPage(viewModel);
-                    
-                    // Ensure the ContentView fills the available space
+
+                    var viewModel = new ManageDriversViewModel(databaseService);
+                    var manageDriversView = new ManageDriversPage(viewModel);
+
                     manageDriversView.HorizontalOptions = LayoutOptions.FillAndExpand;
                     manageDriversView.VerticalOptions = LayoutOptions.FillAndExpand;
-                    
+
                     ContentArea.Children.Add(manageDriversView);
-                    
                     _currentView = manageDriversView;
                 }
                 catch (Exception ex)
                 {
-                    ContentArea.Children.Clear();
-                    ContentArea.Children.Add(new Label 
-                    { 
-                        Text = $"Error loading manage drivers: {ex.Message}",
-                        FontSize = 12,
-                        TextColor = Colors.Red,
-                        HorizontalOptions = LayoutOptions.Center,
-                        VerticalOptions = LayoutOptions.Center,
-                        Margin = new Thickness(20),
-                        HorizontalTextAlignment = TextAlignment.Center
-                    });
+                    ShowError($"Error loading manage drivers: {ex.Message}");
                 }
             });
         }
@@ -180,38 +154,25 @@ namespace BlueLineTransit_FinalProject
                 try
                 {
                     ContentArea.Children.Clear();
-                    
-                    // Get services from DI container
-                    var databaseService = Application.Current?.Handler?.MauiContext?.Services.GetService<Services.DatabaseService>();
+
+                    var databaseService = GetDatabaseService();
                     if (databaseService == null)
                     {
                         throw new InvalidOperationException("DatabaseService not found");
                     }
-                    
-                    var viewModel = new ViewModels.ManageVehiclesViewModel(databaseService);
-                    var manageVehiclesView = new Views.ManageVehiclesPage(viewModel);
-                    
-                    // Ensure the ContentView fills the available space
+
+                    var viewModel = new ManageVehiclesViewModel(databaseService);
+                    var manageVehiclesView = new ManageVehiclesPage(viewModel);
+
                     manageVehiclesView.HorizontalOptions = LayoutOptions.FillAndExpand;
                     manageVehiclesView.VerticalOptions = LayoutOptions.FillAndExpand;
-                    
+
                     ContentArea.Children.Add(manageVehiclesView);
-                    
                     _currentView = manageVehiclesView;
                 }
                 catch (Exception ex)
                 {
-                    ContentArea.Children.Clear();
-                    ContentArea.Children.Add(new Label 
-                    { 
-                        Text = $"Error loading manage vehicles: {ex.Message}",
-                        FontSize = 12,
-                        TextColor = Colors.Red,
-                        HorizontalOptions = LayoutOptions.Center,
-                        VerticalOptions = LayoutOptions.Center,
-                        Margin = new Thickness(20),
-                        HorizontalTextAlignment = TextAlignment.Center
-                    });
+                    ShowError($"Error loading manage vehicles: {ex.Message}");
                 }
             });
         }
@@ -229,38 +190,25 @@ namespace BlueLineTransit_FinalProject
                 try
                 {
                     ContentArea.Children.Clear();
-                    
-                    // Get services from DI container
-                    var databaseService = Application.Current?.Handler?.MauiContext?.Services.GetService<Services.DatabaseService>();
+
+                    var databaseService = GetDatabaseService();
                     if (databaseService == null)
                     {
                         throw new InvalidOperationException("DatabaseService not found");
                     }
-                    
-                    var viewModel = new ViewModels.ManageClientsViewModel(databaseService);
-                    var manageClientsView = new Views.ManageClientsPage(viewModel);
-                    
-                    // Ensure the ContentView fills the available space
+
+                    var viewModel = new ManageClientsViewModel(databaseService);
+                    var manageClientsView = new ManageClientsPage(viewModel);
+
                     manageClientsView.HorizontalOptions = LayoutOptions.FillAndExpand;
                     manageClientsView.VerticalOptions = LayoutOptions.FillAndExpand;
-                    
+
                     ContentArea.Children.Add(manageClientsView);
-                    
                     _currentView = manageClientsView;
                 }
                 catch (Exception ex)
                 {
-                    ContentArea.Children.Clear();
-                    ContentArea.Children.Add(new Label 
-                    { 
-                        Text = $"Error loading manage clients: {ex.Message}",
-                        FontSize = 12,
-                        TextColor = Colors.Red,
-                        HorizontalOptions = LayoutOptions.Center,
-                        VerticalOptions = LayoutOptions.Center,
-                        Margin = new Thickness(20),
-                        HorizontalTextAlignment = TextAlignment.Center
-                    });
+                    ShowError($"Error loading manage clients: {ex.Message}");
                 }
             });
         }
@@ -279,14 +227,14 @@ namespace BlueLineTransit_FinalProject
                 {
                     ContentArea.Children.Clear();
 
-                    var databaseService = Application.Current?.Handler?.MauiContext?.Services.GetService<Services.DatabaseService>();
+                    var databaseService = GetDatabaseService();
                     if (databaseService == null)
                     {
                         throw new InvalidOperationException("DatabaseService not found");
                     }
 
-                    var viewModel = new ViewModels.ManageTransactionsViewModel(databaseService);
-                    var manageTransactionsView = new Views.ManageTransactionsPage(viewModel)
+                    var viewModel = new ManageTransactionsViewModel(databaseService);
+                    var manageTransactionsView = new ManageTransactionsPage(viewModel)
                     {
                         HorizontalOptions = LayoutOptions.FillAndExpand,
                         VerticalOptions = LayoutOptions.FillAndExpand
@@ -297,18 +245,28 @@ namespace BlueLineTransit_FinalProject
                 }
                 catch (Exception ex)
                 {
-                    ContentArea.Children.Clear();
-                    ContentArea.Children.Add(new Label
-                    {
-                        Text = $"Error loading transactions: {ex.Message}",
-                        FontSize = 12,
-                        TextColor = Colors.Red,
-                        HorizontalOptions = LayoutOptions.Center,
-                        VerticalOptions = LayoutOptions.Center,
-                        Margin = new Thickness(20),
-                        HorizontalTextAlignment = TextAlignment.Center
-                    });
+                    ShowError($"Error loading transactions: {ex.Message}");
                 }
+            });
+        }
+
+        private DatabaseService? GetDatabaseService()
+        {
+            return Application.Current?.Handler?.MauiContext?.Services.GetService<DatabaseService>();
+        }
+
+        private void ShowError(string errorMessage)
+        {
+            ContentArea.Children.Clear();
+            ContentArea.Children.Add(new Label
+            {
+                Text = errorMessage,
+                FontSize = 12,
+                TextColor = Colors.Red,
+                HorizontalOptions = LayoutOptions.Center,
+                VerticalOptions = LayoutOptions.Center,
+                Margin = new Thickness(20),
+                HorizontalTextAlignment = TextAlignment.Center
             });
         }
 
@@ -353,4 +311,3 @@ namespace BlueLineTransit_FinalProject
         }
     }
 }
-

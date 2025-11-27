@@ -1,5 +1,6 @@
 using BlueLineTransit_FinalProject.Models;
 using BlueLineTransit_FinalProject.Services;
+using BlueLineTransit_FinalProject.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Maui.ApplicationModel;
@@ -69,108 +70,44 @@ namespace BlueLineTransit_FinalProject.ViewModels
         private bool isToastVisible;
 
         // Create form fields
-        [ObservableProperty]
-        private string createClientName = string.Empty;
+        [ObservableProperty] private string createClientName = string.Empty;
+        [ObservableProperty] private string createClientPhone = string.Empty;
+        [ObservableProperty] private string createServiceType = "Pick Up";
+        [ObservableProperty] private string createPickupAddress = string.Empty;
+        [ObservableProperty] private string createDropoffBranch = "Main Hub - Manhattan";
+        [ObservableProperty] private string createCargoDescription = string.Empty;
+        [ObservableProperty] private string createCargoWeightText = string.Empty;
+        [ObservableProperty] private DateTime createScheduledDate = DateTime.Today.AddDays(1);
+        [ObservableProperty] private string createAdditionalNotes = string.Empty;
+        [ObservableProperty] private decimal createCalculatedAmount = 0m;
 
-        [ObservableProperty]
-        private string createClientPhone = string.Empty;
-
-        [ObservableProperty]
-        private string createServiceType = "Pick Up";
-
-        [ObservableProperty]
-        private string createPickupAddress = string.Empty;
-
-        [ObservableProperty]
-        private string createDropoffBranch = "Main Hub - Manhattan";
-
-        [ObservableProperty]
-        private string createCargoDescription = string.Empty;
-
-        [ObservableProperty]
-        private string createCargoWeightText = string.Empty;
-
-        [ObservableProperty]
-        private DateTime createScheduledDate = DateTime.Today.AddDays(1);
-
-        [ObservableProperty]
-        private string createAdditionalNotes = string.Empty;
-
-        [ObservableProperty]
-        private decimal createCalculatedAmount = 0m;
-
-        [ObservableProperty]
-        private string createClientNameError = string.Empty;
-
-        [ObservableProperty]
-        private string createClientPhoneError = string.Empty;
-
-        [ObservableProperty]
-        private string createPickupAddressError = string.Empty;
-
-        [ObservableProperty]
-        private string createCargoDescriptionError = string.Empty;
-
-        [ObservableProperty]
-        private string createCargoWeightError = string.Empty;
-
-        [ObservableProperty]
-        private string createScheduledDateError = string.Empty;
-
-        [ObservableProperty]
-        private string createGeneralError = string.Empty;
+        [ObservableProperty] private string createClientNameError = string.Empty;
+        [ObservableProperty] private string createClientPhoneError = string.Empty;
+        [ObservableProperty] private string createPickupAddressError = string.Empty;
+        [ObservableProperty] private string createCargoDescriptionError = string.Empty;
+        [ObservableProperty] private string createCargoWeightError = string.Empty;
+        [ObservableProperty] private string createScheduledDateError = string.Empty;
+        [ObservableProperty] private string createGeneralError = string.Empty;
 
         // Edit form fields
-        [ObservableProperty]
-        private string editClientName = string.Empty;
+        [ObservableProperty] private string editClientName = string.Empty;
+        [ObservableProperty] private string editClientPhone = string.Empty;
+        [ObservableProperty] private string editServiceType = "Pick Up";
+        [ObservableProperty] private string editPickupAddress = string.Empty;
+        [ObservableProperty] private string editDropoffBranch = "Main Hub - Manhattan";
+        [ObservableProperty] private string editCargoDescription = string.Empty;
+        [ObservableProperty] private string editCargoWeightText = string.Empty;
+        [ObservableProperty] private DateTime editScheduledDate = DateTime.Today;
+        [ObservableProperty] private string editAdditionalNotes = string.Empty;
+        [ObservableProperty] private decimal editCalculatedAmount = 0m;
 
-        [ObservableProperty]
-        private string editClientPhone = string.Empty;
-
-        [ObservableProperty]
-        private string editServiceType = "Pick Up";
-
-        [ObservableProperty]
-        private string editPickupAddress = string.Empty;
-
-        [ObservableProperty]
-        private string editDropoffBranch = "Main Hub - Manhattan";
-
-        [ObservableProperty]
-        private string editCargoDescription = string.Empty;
-
-        [ObservableProperty]
-        private string editCargoWeightText = string.Empty;
-
-        [ObservableProperty]
-        private DateTime editScheduledDate = DateTime.Today;
-
-        [ObservableProperty]
-        private string editAdditionalNotes = string.Empty;
-
-        [ObservableProperty]
-        private decimal editCalculatedAmount = 0m;
-
-        [ObservableProperty]
-        private string editClientNameError = string.Empty;
-
-        [ObservableProperty]
-        private string editClientPhoneError = string.Empty;
-
-        [ObservableProperty]
-        private string editPickupAddressError = string.Empty;
-
-        [ObservableProperty]
-        private string editCargoDescriptionError = string.Empty;
-
-        [ObservableProperty]
-        private string editCargoWeightError = string.Empty;
-
-        [ObservableProperty]
-        private string editScheduledDateError = string.Empty;
-
-        [ObservableProperty]
-        private string editGeneralError = string.Empty;
+        [ObservableProperty] private string editClientNameError = string.Empty;
+        [ObservableProperty] private string editClientPhoneError = string.Empty;
+        [ObservableProperty] private string editPickupAddressError = string.Empty;
+        [ObservableProperty] private string editCargoDescriptionError = string.Empty;
+        [ObservableProperty] private string editCargoWeightError = string.Empty;
+        [ObservableProperty] private string editScheduledDateError = string.Empty;
+        [ObservableProperty] private string editGeneralError = string.Empty;
 
         public List<Order> FilteredActiveOrders =>
             Orders.Where(o => o.Status == "Pending" || o.Status == "In Transit")
@@ -185,7 +122,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
         public ManageTransactionsViewModel(DatabaseService databaseService)
         {
             _databaseService = databaseService;
-            Task.Run(async () => await InitializeAsync());
+            Task.Run(InitializeAsync);
         }
 
         private async Task InitializeAsync()
@@ -199,14 +136,9 @@ namespace BlueLineTransit_FinalProject.ViewModels
             try
             {
                 IsBusy = true;
-                var allOrders = await _databaseService.GetAllOrdersAsync();
-
-                MainThread.BeginInvokeOnMainThread(() =>
-                {
-                    Orders = allOrders;
-                    OnPropertyChanged(nameof(FilteredActiveOrders));
-                    OnPropertyChanged(nameof(FilteredRecentOrders));
-                });
+                Orders = await _databaseService.GetAllOrdersAsync();
+                OnPropertyChanged(nameof(FilteredActiveOrders));
+                OnPropertyChanged(nameof(FilteredRecentOrders));
             }
             finally
             {
@@ -216,11 +148,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
 
         private async Task LoadClientsAsync()
         {
-            var clients = await _databaseService.GetAllClientsAsync();
-            MainThread.BeginInvokeOnMainThread(() =>
-            {
-                AvailableClients = clients;
-            });
+            AvailableClients = await _databaseService.GetClientsAsync();
         }
 
         private bool MatchesSearch(Order order, string searchText)
@@ -228,7 +156,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
             if (string.IsNullOrWhiteSpace(searchText))
                 return true;
 
-            return order.OrderId.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+            return order.OrderId.ToString().Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
                    order.ClientName.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
                    order.ClientPhone.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
                    order.PickupAddress.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
@@ -242,71 +170,35 @@ namespace BlueLineTransit_FinalProject.ViewModels
             OnPropertyChanged(nameof(FilteredRecentOrders));
         }
 
-        partial void OnActiveSearchTextChanged(string value)
-        {
-            OnPropertyChanged(nameof(FilteredActiveOrders));
-        }
-
-        partial void OnRecentSearchTextChanged(string value)
-        {
-            OnPropertyChanged(nameof(FilteredRecentOrders));
-        }
+        partial void OnActiveSearchTextChanged(string value) => OnPropertyChanged(nameof(FilteredActiveOrders));
+        partial void OnRecentSearchTextChanged(string value) => OnPropertyChanged(nameof(FilteredRecentOrders));
 
         partial void OnSelectedClientChanged(Client? value)
         {
             if (value == null) return;
-
             CreateClientName = value.FullName;
             CreateClientPhone = value.ContactNumber;
-
             if (string.IsNullOrWhiteSpace(CreatePickupAddress))
-            {
                 CreatePickupAddress = value.Address;
-            }
         }
 
-        partial void OnCreateCargoWeightTextChanged(string value)
-        {
-            RecalculateCreateAmount();
-        }
-
-        partial void OnCreateServiceTypeChanged(string value)
-        {
-            RecalculateCreateAmount();
-        }
-
-        partial void OnEditCargoWeightTextChanged(string value)
-        {
-            RecalculateEditAmount();
-        }
-
-        partial void OnEditServiceTypeChanged(string value)
-        {
-            RecalculateEditAmount();
-        }
+        partial void OnCreateCargoWeightTextChanged(string value) => RecalculateCreateAmount();
+        partial void OnCreateServiceTypeChanged(string value) => RecalculateCreateAmount();
+        partial void OnEditCargoWeightTextChanged(string value) => RecalculateEditAmount();
+        partial void OnEditServiceTypeChanged(string value) => RecalculateEditAmount();
 
         private void RecalculateCreateAmount()
         {
-            if (double.TryParse(CreateCargoWeightText, out var weight) && weight >= 0)
-            {
-                CreateCalculatedAmount = CalculateAmount(weight, CreateServiceType);
-            }
-            else
-            {
-                CreateCalculatedAmount = 0m;
-            }
+            CreateCalculatedAmount = double.TryParse(CreateCargoWeightText, out var weight) && weight >= 0
+                ? CalculateAmount(weight, CreateServiceType)
+                : 0m;
         }
 
         private void RecalculateEditAmount()
         {
-            if (double.TryParse(EditCargoWeightText, out var weight) && weight >= 0)
-            {
-                EditCalculatedAmount = CalculateAmount(weight, EditServiceType);
-            }
-            else
-            {
-                EditCalculatedAmount = 0m;
-            }
+            EditCalculatedAmount = double.TryParse(EditCargoWeightText, out var weight) && weight >= 0
+                ? CalculateAmount(weight, EditServiceType)
+                : 0m;
         }
 
         private decimal CalculateAmount(double weight, string serviceType)
@@ -317,24 +209,14 @@ namespace BlueLineTransit_FinalProject.ViewModels
 
             var amount = baseRate + (decimal)weight * perKgRate;
             if (serviceType == "Deliver")
-            {
                 amount += deliveryPremium;
-            }
 
-            // Add 12% VAT
-            amount += amount * 0.12m;
+            amount += amount * 0.12m; // 12% VAT
             return Math.Round(amount, 2);
         }
 
         [RelayCommand]
-        private void ShowCreateOrderModal()
-        {
-            ResetCreateForm();
-            MainThread.BeginInvokeOnMainThread(() =>
-            {
-                IsCreateOrderModalVisible = true;
-            });
-        }
+        private void ShowCreateOrderModal() => IsCreateOrderModalVisible = true;
 
         [RelayCommand]
         private void CloseCreateOrderModal()
@@ -347,11 +229,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
         private async Task CreateOrderAsync()
         {
             ClearCreateErrors();
-
-            if (!ValidateCreateForm(out var weight))
-            {
-                return;
-            }
+            if (!ValidateCreateForm(out var weight)) return;
 
             var order = new Order
             {
@@ -366,23 +244,12 @@ namespace BlueLineTransit_FinalProject.ViewModels
                 RequestDate = DateTime.UtcNow,
                 AdditionalNotes = CreateAdditionalNotes?.Trim() ?? string.Empty,
                 Amount = CreateCalculatedAmount,
-                Status = "Pending"
+                Status = "Pending",
+                Origin = CreateServiceType == "Pick Up" ? CreatePickupAddress : CreateDropoffBranch,
+                Destination = CreateServiceType == "Pick Up" ? CreateDropoffBranch : CreatePickupAddress
             };
 
-            if (CreateServiceType == "Pick Up")
-            {
-                order.Origin = order.PickupAddress;
-                order.Destination = order.DropoffBranch;
-            }
-            else
-            {
-                order.Origin = order.DropoffBranch;
-                order.Destination = order.PickupAddress;
-            }
-
-            var success = await _databaseService.CreateOrderAsync(order);
-
-            if (success)
+            if (await _databaseService.CreateOrderAsync(order))
             {
                 await LoadOrdersAsync();
                 CloseCreateOrderModal();
@@ -410,11 +277,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
             EditCalculatedAmount = order.Amount;
 
             ClearEditErrors();
-
-            MainThread.BeginInvokeOnMainThread(() =>
-            {
-                IsEditOrderModalVisible = true;
-            });
+            IsEditOrderModalVisible = true;
         }
 
         [RelayCommand]
@@ -430,11 +293,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
             if (SelectedOrderForEdit == null) return;
 
             ClearEditErrors();
-
-            if (!ValidateEditForm(out var weight))
-            {
-                return;
-            }
+            if (!ValidateEditForm(out var weight)) return;
 
             SelectedOrderForEdit.ClientName = EditClientName.Trim();
             SelectedOrderForEdit.ClientPhone = EditClientPhone.Trim();
@@ -446,21 +305,10 @@ namespace BlueLineTransit_FinalProject.ViewModels
             SelectedOrderForEdit.ScheduledDate = EditScheduledDate;
             SelectedOrderForEdit.AdditionalNotes = EditAdditionalNotes?.Trim() ?? string.Empty;
             SelectedOrderForEdit.Amount = EditCalculatedAmount;
+            SelectedOrderForEdit.Origin = EditServiceType == "Pick Up" ? EditPickupAddress : EditDropoffBranch;
+            SelectedOrderForEdit.Destination = EditServiceType == "Pick Up" ? EditDropoffBranch : EditPickupAddress;
 
-            if (EditServiceType == "Pick Up")
-            {
-                SelectedOrderForEdit.Origin = SelectedOrderForEdit.PickupAddress;
-                SelectedOrderForEdit.Destination = SelectedOrderForEdit.DropoffBranch;
-            }
-            else
-            {
-                SelectedOrderForEdit.Origin = SelectedOrderForEdit.DropoffBranch;
-                SelectedOrderForEdit.Destination = SelectedOrderForEdit.PickupAddress;
-            }
-
-            var success = await _databaseService.UpdateOrderAsync(SelectedOrderForEdit);
-
-            if (success)
+            if (await _databaseService.UpdateOrderAsync(SelectedOrderForEdit))
             {
                 await LoadOrdersAsync();
                 CloseEditOrderModal();
@@ -476,10 +324,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
         private void ShowOrderDetails(Order order)
         {
             SelectedOrderForView = order;
-            MainThread.BeginInvokeOnMainThread(() =>
-            {
-                IsViewOrderModalVisible = true;
-            });
+            IsViewOrderModalVisible = true;
         }
 
         [RelayCommand]
@@ -490,57 +335,22 @@ namespace BlueLineTransit_FinalProject.ViewModels
         }
 
         [RelayCommand]
-        private void SetCreateServiceType(string serviceType)
-        {
-            CreateServiceType = serviceType;
-        }
+        private void SetCreateServiceType(string serviceType) => CreateServiceType = serviceType;
 
         [RelayCommand]
-        private void SetEditServiceType(string serviceType)
-        {
-            EditServiceType = serviceType;
-        }
+        private void SetEditServiceType(string serviceType) => EditServiceType = serviceType;
 
         private bool ValidateCreateForm(out double weight)
         {
             var isValid = true;
             weight = 0;
 
-            if (string.IsNullOrWhiteSpace(CreateClientName))
-            {
-                CreateClientNameError = "Client name is required.";
-                isValid = false;
-            }
-
-            if (string.IsNullOrWhiteSpace(CreateClientPhone))
-            {
-                CreateClientPhoneError = "Client phone is required.";
-                isValid = false;
-            }
-
-            if (string.IsNullOrWhiteSpace(CreatePickupAddress))
-            {
-                CreatePickupAddressError = "Pickup address is required.";
-                isValid = false;
-            }
-
-            if (string.IsNullOrWhiteSpace(CreateCargoDescription))
-            {
-                CreateCargoDescriptionError = "Cargo description is required.";
-                isValid = false;
-            }
-
-            if (!double.TryParse(CreateCargoWeightText, out weight) || weight <= 0)
-            {
-                CreateCargoWeightError = "Enter a valid cargo weight.";
-                isValid = false;
-            }
-
-            if (CreateScheduledDate.Date < DateTime.Today)
-            {
-                CreateScheduledDateError = "Scheduled date cannot be in the past.";
-                isValid = false;
-            }
+            if (string.IsNullOrWhiteSpace(CreateClientName)) { CreateClientNameError = "Client name is required."; isValid = false; }
+            if (string.IsNullOrWhiteSpace(CreateClientPhone)) { CreateClientPhoneError = "Client phone is required."; isValid = false; }
+            if (string.IsNullOrWhiteSpace(CreatePickupAddress)) { CreatePickupAddressError = "Pickup address is required."; isValid = false; }
+            if (string.IsNullOrWhiteSpace(CreateCargoDescription)) { CreateCargoDescriptionError = "Cargo description is required."; isValid = false; }
+            if (!double.TryParse(CreateCargoWeightText, out weight) || weight <= 0) { CreateCargoWeightError = "Enter a valid cargo weight."; isValid = false; }
+            if (CreateScheduledDate.Date < DateTime.Today) { CreateScheduledDateError = "Scheduled date cannot be in the past."; isValid = false; }
 
             return isValid;
         }
@@ -550,41 +360,12 @@ namespace BlueLineTransit_FinalProject.ViewModels
             var isValid = true;
             weight = 0;
 
-            if (string.IsNullOrWhiteSpace(EditClientName))
-            {
-                EditClientNameError = "Client name is required.";
-                isValid = false;
-            }
-
-            if (string.IsNullOrWhiteSpace(EditClientPhone))
-            {
-                EditClientPhoneError = "Client phone is required.";
-                isValid = false;
-            }
-
-            if (string.IsNullOrWhiteSpace(EditPickupAddress))
-            {
-                EditPickupAddressError = "Pickup address is required.";
-                isValid = false;
-            }
-
-            if (string.IsNullOrWhiteSpace(EditCargoDescription))
-            {
-                EditCargoDescriptionError = "Cargo description is required.";
-                isValid = false;
-            }
-
-            if (!double.TryParse(EditCargoWeightText, out weight) || weight <= 0)
-            {
-                EditCargoWeightError = "Enter a valid cargo weight.";
-                isValid = false;
-            }
-
-            if (EditScheduledDate.Date < DateTime.Today.AddDays(-1))
-            {
-                EditScheduledDateError = "Scheduled date should be current or future.";
-                isValid = false;
-            }
+            if (string.IsNullOrWhiteSpace(EditClientName)) { EditClientNameError = "Client name is required."; isValid = false; }
+            if (string.IsNullOrWhiteSpace(EditClientPhone)) { EditClientPhoneError = "Client phone is required."; isValid = false; }
+            if (string.IsNullOrWhiteSpace(EditPickupAddress)) { EditPickupAddressError = "Pickup address is required."; isValid = false; }
+            if (string.IsNullOrWhiteSpace(EditCargoDescription)) { EditCargoDescriptionError = "Cargo description is required."; isValid = false; }
+            if (!double.TryParse(EditCargoWeightText, out weight) || weight <= 0) { EditCargoWeightError = "Enter a valid cargo weight."; isValid = false; }
+            if (EditScheduledDate.Date < DateTime.Today.AddDays(-1)) { EditScheduledDateError = "Scheduled date should be current or future."; isValid = false; }
 
             return isValid;
         }
@@ -631,8 +412,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
         {
             ToastMessage = message;
             IsToastVisible = true;
-
-            MainThread.BeginInvokeOnMainThread(async () =>
+            Task.Run(async () =>
             {
                 await Task.Delay(2500);
                 IsToastVisible = false;
@@ -641,4 +421,3 @@ namespace BlueLineTransit_FinalProject.ViewModels
         }
     }
 }
-

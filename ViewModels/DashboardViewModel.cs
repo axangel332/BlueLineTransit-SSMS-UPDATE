@@ -5,11 +5,16 @@ using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.Defaults;
 using SkiaSharp;
 using BlueLineTransit_FinalProject.Services;
+using BlueLineTransit_FinalProject.Models;
+using Microsoft.Maui.ApplicationModel;
+using BlueLineTransit_FinalProject.Services;
 
 namespace BlueLineTransit_FinalProject.ViewModels
 {
     public partial class DashboardViewModel : ObservableObject
     {
+
+
         private readonly DatabaseService _databaseService;
 
         [ObservableProperty]
@@ -72,11 +77,11 @@ namespace BlueLineTransit_FinalProject.ViewModels
             _databaseService = databaseService;
             TooltipBackground = new SolidColorPaint(SKColor.Parse("#333333"));
             TooltipTextPaint = new SolidColorPaint(SKColor.Parse("#FFFFFF"));
-            
+
             InitializeMonthlyRevenueChart();
             InitializeWeeklyOrderChart();
             InitializeDeliveryStatusChart();
-            
+
             _ = LoadMetricsAsync();
         }
 
@@ -92,34 +97,34 @@ namespace BlueLineTransit_FinalProject.ViewModels
             try
             {
                 // Load Clients
-                var clients = await _databaseService.GetAllClientsAsync();
+                var clients = await _databaseService.GetClientsAsync();
                 RegisteredClientsCount = clients.Count;
-                
+
                 // Calculate new clients this month
                 var currentMonth = DateTime.UtcNow.Month;
                 var currentYear = DateTime.UtcNow.Year;
-                var newClientsThisMonth = clients.Count(c => 
-                    c.CreatedAt.Month == currentMonth && 
-                    c.CreatedAt.Year == currentYear);
-                
-                ClientsDetailText = newClientsThisMonth > 0 
+                var newClientsThisMonth = clients.Count(c =>
+                    c.CreatedAt?.Month == currentMonth &&
+                    c.CreatedAt?.Year == currentYear);
+
+                ClientsDetailText = newClientsThisMonth > 0
                     ? $"+{newClientsThisMonth} new this month"
                     : "No new clients this month";
 
                 // Load Vehicles
                 var vehicles = await _databaseService.GetAllVehiclesAsync();
                 TotalVehiclesCount = vehicles.Count;
-                
-                var activeVehicles = vehicles.Count(v => v.Status == "Active");
-                var maintenanceVehicles = vehicles.Count(v => v.Status == "Maintenance");
-                
+
+                var activeVehicles = vehicles.Count(v => v.Status == "available");
+                var maintenanceVehicles = vehicles.Count(v => v.Status == "maintenance");
+
                 VehiclesDetailText = $"{activeVehicles} active, {maintenanceVehicles} maintenance";
 
                 // Load Drivers
                 var drivers = await _databaseService.GetAllDriversAsync();
                 var totalDrivers = drivers.Count;
-                ActiveDriversCount = drivers.Count(d => d.Status == "Active");
-                
+                ActiveDriversCount = drivers.Count(d => d.Status == "available");
+
                 DriversDetailText = $"Out of {totalDrivers} total drivers";
             }
             catch
@@ -137,14 +142,14 @@ namespace BlueLineTransit_FinalProject.ViewModels
         private void InitializeMonthlyRevenueChart()
         {
             // Monthly Revenue Data (Jan to Jun)
-            var revenueValues = new ObservableValue[] 
-            { 
-                new ObservableValue(285000), 
-                new ObservableValue(280000), 
-                new ObservableValue(295000), 
-                new ObservableValue(310000), 
-                new ObservableValue(350000), 
-                new ObservableValue(380000) 
+            var revenueValues = new ObservableValue[]
+            {
+                new ObservableValue(285000),
+                new ObservableValue(280000),
+                new ObservableValue(295000),
+                new ObservableValue(310000),
+                new ObservableValue(350000),
+                new ObservableValue(380000)
             };
 
             MonthlyRevenueSeries = new ISeries[]
@@ -186,20 +191,20 @@ namespace BlueLineTransit_FinalProject.ViewModels
         {
             // Weekly Order Data by Day (Mon to Sun)
             // Each day has: Completed, In Transit, Pending
-            var completedOrders = new ObservableValue[] 
-            { 
-                new ObservableValue(45), new ObservableValue(52), new ObservableValue(48), 
-                new ObservableValue(60), new ObservableValue(58), new ObservableValue(42), new ObservableValue(35) 
+            var completedOrders = new ObservableValue[]
+            {
+                new ObservableValue(45), new ObservableValue(52), new ObservableValue(48),
+                new ObservableValue(60), new ObservableValue(58), new ObservableValue(42), new ObservableValue(35)
             };
-            var inTransitOrders = new ObservableValue[] 
-            { 
-                new ObservableValue(12), new ObservableValue(15), new ObservableValue(18), 
-                new ObservableValue(15), new ObservableValue(20), new ObservableValue(10), new ObservableValue(7) 
+            var inTransitOrders = new ObservableValue[]
+            {
+                new ObservableValue(12), new ObservableValue(15), new ObservableValue(18),
+                new ObservableValue(15), new ObservableValue(20), new ObservableValue(10), new ObservableValue(7)
             };
-            var pendingOrders = new ObservableValue[] 
-            { 
-                new ObservableValue(7), new ObservableValue(5), new ObservableValue(10), 
-                new ObservableValue(8), new ObservableValue(10), new ObservableValue(5), new ObservableValue(4) 
+            var pendingOrders = new ObservableValue[]
+            {
+                new ObservableValue(7), new ObservableValue(5), new ObservableValue(10),
+                new ObservableValue(8), new ObservableValue(10), new ObservableValue(5), new ObservableValue(4)
             };
 
             WeeklyOrderSeries = new ISeries[]
@@ -293,4 +298,3 @@ namespace BlueLineTransit_FinalProject.ViewModels
         }
     }
 }
-
