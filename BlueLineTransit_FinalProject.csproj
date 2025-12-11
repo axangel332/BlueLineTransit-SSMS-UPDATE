@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFrameworks>net9.0-android;net9.0-ios;net9.0-maccatalyst</TargetFrameworks>
@@ -60,16 +60,38 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<!-- Database -->
 		<PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.3" />
+		<PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
+
+		<!-- MAUI -->
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.8" />
+
+		<!-- Local database -->
 		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+
+		<!-- MVVM -->
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
-		<PackageReference Include="LiveChartsCore.SkiaSharpView.Maui" Version="2.0.0-rc2" />
-		<PackageReference Include="SkiaSharp.Views.Maui.Controls" Version="2.88.8" />
-		<PackageReference Include="SkiaSharp.Views.Maui.Controls.Compatibility" Version="2.88.8" />
-		<PackageReference Include="SkiaSharp.Views.Maui.Core" Version="2.88.8" />
-		<PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
+
+		<!-- REMOVE LiveCharts for now -->
+		<!-- <PackageReference Include="LiveChartsCore.SkiaSharpView.Maui" Version="2.0.0-rc6.1" /> -->
+
+		<!-- REMOVE SkiaSharp - not needed without LiveCharts -->
+		<!-- <PackageReference Include="SkiaSharp.Views.Maui.Core" Version="2.88.8" />
+    <PackageReference Include="SkiaSharp.Views.Maui.Controls" Version="2.88.8" /> -->
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <Compile Update="Views\DispatcherPanelPage.xaml.cs">
+	    <DependentUpon>DispatcherPanelPage.xaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="Views\DispatcherPanelPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	</ItemGroup>
 
 </Project>

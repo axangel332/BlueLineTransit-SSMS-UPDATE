@@ -93,146 +93,146 @@
                            TextColor="{StaticResource Gray900}"
                            FontFamily="OpenSansSemibold" />
 
-                    <!-- Table Header -->
-                    <Grid ColumnDefinitions="100,2*,1.5*,1.5*,100,120,100"
-                          Padding="20,12"
-                          BackgroundColor="{StaticResource Gray100}"
-                          Margin="0,0,0,0">
-                        <Label Grid.Column="0"
-                               Text="Driver ID"
-                               FontSize="13"
-                               FontAttributes="Bold"
-                               TextColor="{StaticResource Gray700}"
-                               FontFamily="OpenSansSemibold" />
-                        <Label Grid.Column="1"
-                               Text="Name"
-                               FontSize="13"
-                               FontAttributes="Bold"
-                               TextColor="{StaticResource Gray700}"
-                               FontFamily="OpenSansSemibold" />
-                        <Label Grid.Column="2"
-                               Text="License Number"
-                               FontSize="13"
-                               FontAttributes="Bold"
-                               TextColor="{StaticResource Gray700}"
-                               FontFamily="OpenSansSemibold" />
-                        <Label Grid.Column="3"
-                               Text="Phone"
-                               FontSize="13"
-                               FontAttributes="Bold"
-                               TextColor="{StaticResource Gray700}"
-                               FontFamily="OpenSansSemibold" />
-                        <Label Grid.Column="4"
-                               Text="Status"
-                               FontSize="13"
-                               FontAttributes="Bold"
-                               TextColor="{StaticResource Gray700}"
-                               FontFamily="OpenSansSemibold"
-                               HorizontalOptions="Start" />
-                        <Label Grid.Column="5"
-                               Text="Hired Date"
-                               FontSize="13"
-                               FontAttributes="Bold"
-                               TextColor="{StaticResource Gray700}"
-                               FontFamily="OpenSansSemibold"
-                               HorizontalOptions="Start" />
-                        <Label Grid.Column="6"
-                               Text="Actions"
-                               FontSize="13"
-                               FontAttributes="Bold"
-                               TextColor="{StaticResource Gray700}"
-                               FontFamily="OpenSansSemibold"
-                               HorizontalOptions="Center" />
-                    </Grid>
+                        <!-- Table Header -->
+                        <Grid ColumnDefinitions="100,2*,1.5*,1.5*,100,120,100"
+      Padding="20,12"
+      BackgroundColor="{StaticResource Gray100}"
+      Margin="0,0,0,0">
+                            <Label Grid.Column="0"
+           Text="Driver ID"
+           FontSize="13"
+           FontAttributes="Bold"
+           TextColor="{StaticResource Gray700}"
+           FontFamily="OpenSansSemibold" />
+                            <Label Grid.Column="1"
+           Text="Name"
+           FontSize="13"
+           FontAttributes="Bold"
+           TextColor="{StaticResource Gray700}"
+           FontFamily="OpenSansSemibold" />
+                            <Label Grid.Column="2"
+           Text="License Number"
+           FontSize="13"
+           FontAttributes="Bold"
+           TextColor="{StaticResource Gray700}"
+           FontFamily="OpenSansSemibold" />
+                            <Label Grid.Column="3"
+           Text="Phone"
+           FontSize="13"
+           FontAttributes="Bold"
+           TextColor="{StaticResource Gray700}"
+           FontFamily="OpenSansSemibold" />
+                            <Label Grid.Column="4"
+           Text="Status"
+           FontSize="13"
+           FontAttributes="Bold"
+           TextColor="{StaticResource Gray700}"
+           FontFamily="OpenSansSemibold"
+           HorizontalOptions="Start" />
+                            <Label Grid.Column="5"
+           Text="Hired Date"
+           FontSize="13"
+           FontAttributes="Bold"
+           TextColor="{StaticResource Gray700}"
+           FontFamily="OpenSansSemibold"
+           HorizontalOptions="Start" />
+                            <Label Grid.Column="6"
+           Text="Actions"
+           FontSize="13"
+           FontAttributes="Bold"
+           TextColor="{StaticResource Gray700}"
+           FontFamily="OpenSansSemibold"
+           HorizontalOptions="Center" />
+                        </Grid>
 
-                    <!-- Table Rows -->
-                    <CollectionView ItemsSource="{Binding FilteredDrivers}">
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate x:DataType="models:Driver">
-                                <Grid ColumnDefinitions="100,2*,1.5*,1.5*,100,120,100"
-                                      Padding="20,15"
-                                      Margin="0,0,0,0"
-                                      BackgroundColor="White">
-                                    <BoxView Grid.ColumnSpan="7"
-                                             HeightRequest="1"
-                                             Color="{StaticResource Gray200}"
-                                             VerticalOptions="End"
-                                             Margin="0,0,0,0"
-                                             InputTransparent="True" />
-                                    <Label Grid.Column="0"
-                                           Text="{Binding DriverId}"
-                                           FontSize="13"
-                                           TextColor="{StaticResource Gray900}"
-                                           FontFamily="OpenSansRegular"
-                                           VerticalOptions="Center" />
-                                    <Label Grid.Column="1"
-                                           Text="{Binding Name}"
-                                           FontSize="13"
-                                           TextColor="{StaticResource Gray900}"
-                                           FontFamily="OpenSansRegular"
-                                           VerticalOptions="Center" />
-                                    <Label Grid.Column="2"
-                                           Text="{Binding LicenseNumber}"
-                                           FontSize="13"
-                                           TextColor="{StaticResource Gray900}"
-                                           FontFamily="OpenSansRegular"
-                                           VerticalOptions="Center" />
-                                    <Label Grid.Column="3"
-                                           Text="{Binding Phone}"
-                                           FontSize="13"
-                                           TextColor="{StaticResource Gray900}"
-                                           FontFamily="OpenSansRegular"
-                                           VerticalOptions="Center" />
-                                    <Border Grid.Column="4"
-                                            BackgroundColor="{Binding Status, Converter={StaticResource StatusToColorConverter}}"
-                                            StrokeThickness="0"
-                                            StrokeShape="RoundRectangle 6"
-                                            Padding="8,4"
-                                            HorizontalOptions="Start"
-                                            VerticalOptions="Center">
-                                        <Label Text="{Binding Status}"
-                                               FontSize="11"
-                                               FontAttributes="Bold"
-                                               TextColor="White"
-                                               FontFamily="OpenSansSemibold" />
-                                    </Border>
-                                    <Label Grid.Column="5"
-                                           Text="{Binding HiredDate, StringFormat='{0:yyyy-MM-dd}'}"
-                                           FontSize="13"
-                                           TextColor="{StaticResource Gray600}"
-                                           FontFamily="OpenSansRegular"
-                                           VerticalOptions="Center"
-                                           HorizontalOptions="Start" />
-                                    <HorizontalStackLayout Grid.Column="6"
-                                                           Spacing="12"
-                                                           HorizontalOptions="Center"
-                                                           VerticalOptions="Center">
-                                        <ImageButton Source="edit_icon.png"
-                                                     BackgroundColor="Transparent"
-                                                     BorderWidth="1"
-                                                     BorderColor="{StaticResource Gray400}"
-                                                     CornerRadius="4"
-                                                     WidthRequest="32"
-                                                     HeightRequest="32"
-                                                     Padding="4"
-                                                     Clicked="OnEditDriverClicked"
-                                                     CommandParameter="{Binding .}" />
-                                        <ImageButton Source="archive_outline.png"
-                                                     BackgroundColor="Transparent"
-                                                     BorderWidth="1"
-                                                     BorderColor="{StaticResource Gray400}"
-                                                     CornerRadius="4"
-                                                     WidthRequest="32"
-                                                     HeightRequest="32"
-                                                     Padding="4"
-                                                     Clicked="OnArchiveDriverClicked"
-                                                     CommandParameter="{Binding .}" />
-                                    </HorizontalStackLayout>
-                                </Grid>
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
-                </VerticalStackLayout>
+                        <!-- Table Rows -->
+                        <CollectionView ItemsSource="{Binding FilteredDrivers}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:Driver">
+                                    <Grid ColumnDefinitions="100,2*,1.5*,1.5*,100,120,100"
+                  Padding="20,15"
+                  Margin="0,0,0,0"
+                  BackgroundColor="White">
+                                        <BoxView Grid.ColumnSpan="7"
+                         HeightRequest="1"
+                         Color="{StaticResource Gray200}"
+                         VerticalOptions="End"
+                         Margin="0,0,0,0"
+                         InputTransparent="True" />
+                                        <Label Grid.Column="0"
+                       Text="{Binding DriverId}"
+                       FontSize="13"
+                       TextColor="{StaticResource Gray900}"
+                       FontFamily="OpenSansRegular"
+                       VerticalOptions="Center" />
+                                        <Label Grid.Column="1"
+                       Text="{Binding FullName}"
+                       FontSize="13"
+                       TextColor="{StaticResource Gray900}"
+                       FontFamily="OpenSansRegular"
+                       VerticalOptions="Center" />
+                                        <Label Grid.Column="2"
+                       Text="{Binding LicenseNumber}"
+                       FontSize="13"
+                       TextColor="{StaticResource Gray900}"
+                       FontFamily="OpenSansRegular"
+                       VerticalOptions="Center" />
+                                        <Label Grid.Column="3"
+                       Text="{Binding ContactNumber}"
+                       FontSize="13"
+                       TextColor="{StaticResource Gray900}"
+                       FontFamily="OpenSansRegular"
+                       VerticalOptions="Center" />
+                                        <Border Grid.Column="4"
+                        BackgroundColor="{Binding Status, Converter={StaticResource StatusToColorConverter}}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 6"
+                        Padding="8,4"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center">
+                                            <Label Text="{Binding Status}"
+                           FontSize="11"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           FontFamily="OpenSansSemibold" />
+                                        </Border>
+                                        <Label Grid.Column="5"
+                       Text="{Binding HiredDate, StringFormat='{0:yyyy-MM-dd}'}"
+                       FontSize="13"
+                       TextColor="{StaticResource Gray600}"
+                       FontFamily="OpenSansRegular"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Start" />
+                                        <HorizontalStackLayout Grid.Column="6"
+                                       Spacing="12"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center">
+                                            <ImageButton Source="edit_icon.png"
+                                 BackgroundColor="Transparent"
+                                 BorderWidth="1"
+                                 BorderColor="{StaticResource Gray400}"
+                                 CornerRadius="4"
+                                 WidthRequest="32"
+                                 HeightRequest="32"
+                                 Padding="4"
+                                 Clicked="OnEditDriverClicked"
+                                 CommandParameter="{Binding .}" />
+                                            <ImageButton Source="archive_outline.png"
+                                 BackgroundColor="Transparent"
+                                 BorderWidth="1"
+                                 BorderColor="{StaticResource Gray400}"
+                                 CornerRadius="4"
+                                 WidthRequest="32"
+                                 HeightRequest="32"
+                                 Padding="4"
+                                 Clicked="OnArchiveDriverClicked"
+                                 CommandParameter="{Binding .}" />
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
             </Border>
         </VerticalStackLayout>
         </ScrollView>

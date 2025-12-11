@@ -77,7 +77,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
                         // Navigate based on user role
                         if (user.Role == "Dispatcher")
                         {
-                            await Shell.Current.GoToAsync("//DispatcherLayoutPage");
+                            await Shell.Current.GoToAsync("//DispatcherPanelPage");
                         }
                         else
                         {

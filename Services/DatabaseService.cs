@@ -46,6 +46,7 @@ namespace BlueLineTransit_FinalProject.Services
                 return hashOfInput == hashedPassword;
             }
         }
+
         public async Task<User?> ValidateUserAsync(string email, string password)
         {
             using var conn = new SqlConnection(_connectionString);
@@ -256,30 +257,46 @@ namespace BlueLineTransit_FinalProject.Services
         #region Drivers
         public async Task<List<Driver>> GetAllDriversAsync()
         {
-            var drivers = new List<Driver>();
-            using var conn = new SqlConnection(_connectionString);
-            await conn.OpenAsync();
-
-            var query = "SELECT driver_id, full_name, license_number, contact_number, address, status, hired_date, created_by FROM drivers";
-            using var cmd = new SqlCommand(query, conn);
-            using var reader = await cmd.ExecuteReaderAsync();
-
-            while (await reader.ReadAsync())
+            try
             {
-                drivers.Add(new Driver
-                {
-                    DriverId = reader.GetInt32(0),
-                    FullName = reader.GetString(1),
-                    LicenseNumber = reader.GetString(2),
-                    ContactNumber = reader.GetString(3),
-                    Address = reader.GetString(4),
-                    Status = reader.GetString(5),
-                    HiredDate = reader.GetDateTime(6),
-                    CreatedBy = reader.GetInt32(7)
-                });
-            }
+                Console.WriteLine("GetAllDriversAsync started");
+                var drivers = new List<Driver>();
+                using var conn = new SqlConnection(_connectionString);
+                await conn.OpenAsync();
+                Console.WriteLine("Database connection opened");
 
-            return drivers;
+                var query = "SELECT driver_id, full_name, license_number, contact_number, address, status, hired_date, created_by FROM drivers";
+                Console.WriteLine($"Executing query: {query}");
+
+                using var cmd = new SqlCommand(query, conn);
+                using var reader = await cmd.ExecuteReaderAsync();
+
+                int count = 0;
+                while (await reader.ReadAsync())
+                {
+                    count++;
+                    drivers.Add(new Driver
+                    {
+                        DriverId = reader.GetInt32(0),
+                        FullName = reader.GetString(1),
+                        LicenseNumber = reader.GetString(2),
+                        ContactNumber = reader.GetString(3),
+                        Address = reader.IsDBNull(4) ? string.Empty : reader.GetString(4),
+                        Status = reader.GetString(5),
+                        HiredDate = reader.GetDateTime(6),
+                        CreatedBy = reader.GetInt32(7)
+                    });
+                }
+
+                Console.WriteLine($"Successfully read {count} drivers from database");
+                return drivers;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error in GetAllDriversAsync: {ex.Message}");
+                Console.WriteLine($"Stack trace: {ex.StackTrace}");
+                return new List<Driver>();
+            }
         }
 
         public async Task<bool> CreateDriverAsync(string name, string licenseNumber, string phone, DateTime hiredDate)
@@ -333,6 +350,108 @@ namespace BlueLineTransit_FinalProject.Services
 
             var rows = await cmd.ExecuteNonQueryAsync();
             return rows > 0;
+        }
+
+        public async Task<List<DriverPerformance>> GetDriverPerformanceAsync()
+        {
+            var drivers = new List<DriverPerformance>();
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = @"SELECT 
+                    d.driver_id,
+                    d.full_name,
+                    COUNT(o.OrderId) as completed_orders,
+                    AVG(CASE WHEN o.Status = 'Complete' THEN 1.0 ELSE 0 END) * 100 as completion_rate
+                  FROM drivers d
+                  LEFT JOIN Orders o ON d.full_name = o.DriverName
+                  WHERE o.Status = 'Complete'
+                  GROUP BY d.driver_id, d.full_name
+                  ORDER BY completed_orders DESC";
+
+            using var cmd = new SqlCommand(query, conn);
+            using var reader = await cmd.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                drivers.Add(new DriverPerformance
+                {
+                    DriverId = "DRV-" + reader.GetInt32(0).ToString("D3"), // Format as DRV-001
+                    Name = reader.GetString(1),
+                    CompletedOrders = reader.GetInt32(2),
+                    CompletionRate = reader.GetDouble(3)
+                });
+            }
+
+            return drivers;
+        }
+
+        public async Task<int> GetMonthlyTransactionCountAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = @"SELECT COUNT(*) 
+                  FROM Orders 
+                  WHERE MONTH(RequestDate) = MONTH(GETDATE()) 
+                  AND YEAR(RequestDate) = YEAR(GETDATE())";
+
+            using var cmd = new SqlCommand(query, conn);
+            var result = await cmd.ExecuteScalarAsync();
+            return Convert.ToInt32(result);
+        }
+
+        // Optional: Add method to get daily transaction count
+        public async Task<int> GetDailyTransactionCountAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = @"SELECT COUNT(*) 
+                  FROM Orders 
+                  WHERE CAST(RequestDate AS DATE) = CAST(GETDATE() AS DATE)";
+
+            using var cmd = new SqlCommand(query, conn);
+            var result = await cmd.ExecuteScalarAsync();
+            return Convert.ToInt32(result);
+        }
+
+        // Optional: Add method to get weekly transaction count  
+        public async Task<int> GetWeeklyTransactionCountAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = @"SELECT COUNT(*) 
+                  FROM Orders 
+                  WHERE RequestDate >= DATEADD(DAY, -7, GETDATE())";
+
+            using var cmd = new SqlCommand(query, conn);
+            var result = await cmd.ExecuteScalarAsync();
+            return Convert.ToInt32(result);
+        }
+
+        public async Task<(int currentMonth, int lastMonth)> GetMonthlyTransactionComparisonAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = @"SELECT 
+                    SUM(CASE WHEN MONTH(RequestDate) = MONTH(GETDATE()) AND YEAR(RequestDate) = YEAR(GETDATE()) THEN 1 ELSE 0 END) as current_month,
+                    SUM(CASE WHEN MONTH(RequestDate) = MONTH(DATEADD(MONTH, -1, GETDATE())) AND YEAR(RequestDate) = YEAR(DATEADD(MONTH, -1, GETDATE())) THEN 1 ELSE 0 END) as last_month
+                  FROM Orders";
+
+            using var cmd = new SqlCommand(query, conn);
+            using var reader = await cmd.ExecuteReaderAsync();
+
+            if (await reader.ReadAsync())
+            {
+                int current = reader.IsDBNull(0) ? 0 : reader.GetInt32(0);
+                int last = reader.IsDBNull(1) ? 0 : reader.GetInt32(1);
+                return (current, last);
+            }
+
+            return (0, 0);
         }
         #endregion
 
@@ -770,6 +889,132 @@ namespace BlueLineTransit_FinalProject.Services
             cmd.Parameters.AddWithValue("@TransactionId", transactionId);
 
             return await cmd.ExecuteNonQueryAsync() > 0;
+        }
+        #endregion
+
+        #region Dashboard Statistics
+        public async Task<int> GetTotalClientsCountAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = "SELECT COUNT(*) FROM clients";
+            using var cmd = new SqlCommand(query, conn);
+            var result = await cmd.ExecuteScalarAsync();
+            return Convert.ToInt32(result);
+        }
+
+        public async Task<int> GetTotalVehiclesCountAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = "SELECT COUNT(*) FROM vehicles";
+            using var cmd = new SqlCommand(query, conn);
+            var result = await cmd.ExecuteScalarAsync();
+            return Convert.ToInt32(result);
+        }
+
+        public async Task<int> GetActiveDriversCountAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = "SELECT COUNT(*) FROM drivers WHERE status IN ('available', 'active')";
+            using var cmd = new SqlCommand(query, conn);
+            var result = await cmd.ExecuteScalarAsync();
+            return Convert.ToInt32(result);
+        }
+
+        public async Task<int> GetTotalTransactionsCountAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = "SELECT COUNT(*) FROM transactions";
+            using var cmd = new SqlCommand(query, conn);
+            var result = await cmd.ExecuteScalarAsync();
+            return Convert.ToInt32(result);
+        }
+
+        public async Task<int> GetPendingOrdersCountAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = "SELECT COUNT(*) FROM Orders WHERE Status = 'Pending'";
+            using var cmd = new SqlCommand(query, conn);
+            var result = await cmd.ExecuteScalarAsync();
+            return Convert.ToInt32(result);
+        }
+
+        public async Task<int> GetInTransitOrdersCountAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = "SELECT COUNT(*) FROM Orders WHERE Status = 'In Transit'";
+            using var cmd = new SqlCommand(query, conn);
+            var result = await cmd.ExecuteScalarAsync();
+            return Convert.ToInt32(result);
+        }
+
+        public async Task<int> GetCompletedOrdersCountAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = "SELECT COUNT(*) FROM Orders WHERE Status = 'Completed'";
+            using var cmd = new SqlCommand(query, conn);
+            var result = await cmd.ExecuteScalarAsync();
+            return Convert.ToInt32(result);
+        }
+
+        public async Task<decimal> GetTotalRevenueAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = "SELECT SUM(Amount) FROM Orders WHERE Status = 'Completed'";
+            using var cmd = new SqlCommand(query, conn);
+            var result = await cmd.ExecuteScalarAsync();
+            return result == DBNull.Value ? 0 : Convert.ToDecimal(result);
+        }
+
+        public async Task<decimal> GetTodayRevenueAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = "SELECT SUM(Amount) FROM Orders WHERE Status = 'Completed' AND CAST(RequestDate AS DATE) = CAST(GETDATE() AS DATE)";
+            using var cmd = new SqlCommand(query, conn);
+            var result = await cmd.ExecuteScalarAsync();
+            return result == DBNull.Value ? 0 : Convert.ToDecimal(result);
+        }
+
+        public async Task<decimal> GetWeeklyRevenueAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = "SELECT SUM(Amount) FROM Orders WHERE Status = 'Completed' AND RequestDate >= DATEADD(DAY, -7, GETDATE())";
+            using var cmd = new SqlCommand(query, conn);
+            var result = await cmd.ExecuteScalarAsync();
+            return result == DBNull.Value ? 0 : Convert.ToDecimal(result);
+        }
+
+        public async Task<decimal> GetMonthlyRevenueAsync()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            var query = @"SELECT SUM(Amount) FROM Orders 
+                  WHERE Status = 'Completed' 
+                  AND MONTH(RequestDate) = MONTH(GETDATE()) 
+                  AND YEAR(RequestDate) = YEAR(GETDATE())";
+            using var cmd = new SqlCommand(query, conn);
+            var result = await cmd.ExecuteScalarAsync();
+            return result == DBNull.Value ? 0 : Convert.ToDecimal(result);
         }
         #endregion
     }

@@ -3,13 +3,12 @@ using CommunityToolkit.Mvvm.Input;
 using BlueLineTransit_FinalProject.Services;
 using BlueLineTransit_FinalProject.Models;
 using Microsoft.Maui.ApplicationModel;
-using BlueLineTransit_FinalProject.Services;
 
 namespace BlueLineTransit_FinalProject.ViewModels
 {
     public partial class ManageDriversViewModel : ObservableObject
     {
-        private readonly BlueLineTransit_FinalProject.Services.DatabaseService _databaseService;
+        private readonly DatabaseService _databaseService;
 
         [ObservableProperty]
         private string name = string.Empty;
@@ -113,22 +112,41 @@ namespace BlueLineTransit_FinalProject.ViewModels
         public ManageDriversViewModel(DatabaseService databaseService)
         {
             _databaseService = databaseService;
-            Task.Run(async () => await LoadDrivers()); // Load drivers asynchronously
+            Console.WriteLine("ManageDriversViewModel constructor called");
+
+            // Load drivers asynchronously
+            Task.Run(async () =>
+            {
+                try
+                {
+                    Console.WriteLine("Starting to load drivers...");
+                    await LoadDrivers();
+                    Console.WriteLine($"Drivers loaded: {Drivers?.Count ?? 0}");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error loading drivers: {ex.Message}");
+                }
+            });
         }
 
         partial void OnSearchTextChanged(string value)
         {
+            Console.WriteLine($"Search text changed to: {value}");
             OnPropertyChanged(nameof(FilteredDrivers));
         }
 
         partial void OnDriversChanged(List<Driver> value)
         {
+            Console.WriteLine($"Drivers list updated with {value?.Count ?? 0} items");
             OnPropertyChanged(nameof(FilteredDrivers));
         }
 
         [RelayCommand]
         private async Task CreateDriverAsync()
         {
+            Console.WriteLine("CreateDriverAsync called");
+
             // Clear previous errors
             NameError = string.Empty;
             LicenseNumberError = string.Empty;
@@ -167,11 +185,14 @@ namespace BlueLineTransit_FinalProject.ViewModels
             try
             {
                 IsLoading = true;
+                Console.WriteLine($"Creating driver: {Name}, {LicenseNumber}, {Phone}, {HiredDate}");
 
                 var success = await _databaseService.CreateDriverAsync(Name, LicenseNumber, Phone, HiredDate);
 
                 if (success)
                 {
+                    Console.WriteLine("Driver created successfully");
+
                     // Clear form
                     Name = string.Empty;
                     LicenseNumber = string.Empty;
@@ -189,15 +210,20 @@ namespace BlueLineTransit_FinalProject.ViewModels
                     await Task.Delay(3000);
                     IsSuccessModalVisible = false;
                     SuccessModalMessage = string.Empty;
+
+                    // Close the modal
+                    CloseAddDriverModal();
                 }
                 else
                 {
                     ErrorMessage = "Failed to create driver. License number may already exist.";
+                    Console.WriteLine("Failed to create driver");
                 }
             }
             catch (Exception ex)
             {
                 ErrorMessage = $"An error occurred: {ex.Message}";
+                Console.WriteLine($"CreateDriverAsync error: {ex.Message}");
             }
             finally
             {
@@ -208,6 +234,8 @@ namespace BlueLineTransit_FinalProject.ViewModels
         [RelayCommand]
         public void EditDriverCommand(Driver driver)
         {
+            Console.WriteLine($"EditDriverCommand called for driver: {driver?.FullName}");
+
             if (driver == null) return;
 
             SelectedDriverForEdit = driver;
@@ -233,6 +261,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
         [RelayCommand]
         private void CloseEditModal()
         {
+            Console.WriteLine("CloseEditModal called");
             IsEditModalVisible = false;
             SelectedDriverForEdit = null;
             EditName = string.Empty;
@@ -248,6 +277,8 @@ namespace BlueLineTransit_FinalProject.ViewModels
         [RelayCommand]
         private async Task SaveEditDriverAsync()
         {
+            Console.WriteLine("SaveEditDriverAsync called");
+
             if (SelectedDriverForEdit == null) return;
 
             // Clear previous errors
@@ -311,6 +342,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
 
                 if (success)
                 {
+                    Console.WriteLine("Driver updated successfully");
                     await LoadDrivers();
                     CloseEditModal();
 
@@ -326,11 +358,13 @@ namespace BlueLineTransit_FinalProject.ViewModels
                 else
                 {
                     ErrorMessage = "Failed to update driver";
+                    Console.WriteLine("Failed to update driver");
                 }
             }
             catch (Exception ex)
             {
                 ErrorMessage = $"An error occurred: {ex.Message}";
+                Console.WriteLine($"SaveEditDriverAsync error: {ex.Message}");
             }
             finally
             {
@@ -341,6 +375,8 @@ namespace BlueLineTransit_FinalProject.ViewModels
         [RelayCommand]
         public void ShowArchiveConfirmModalCommand(Driver driver)
         {
+            Console.WriteLine($"ShowArchiveConfirmModalCommand called for driver: {driver?.FullName}");
+
             if (driver == null) return;
 
             DriverToArchive = driver;
@@ -357,14 +393,19 @@ namespace BlueLineTransit_FinalProject.ViewModels
         [RelayCommand]
         public async Task ConfirmArchiveAsync()
         {
+            Console.WriteLine($"ConfirmArchiveAsync called for driver: {DriverToArchive?.FullName}");
+
             if (DriverToArchive == null) return;
 
             try
             {
                 var newStatus = DriverToArchive.Status == "available" || DriverToArchive.Status == "on leave" ? "archived" : "available";
+                Console.WriteLine($"Updating driver status to: {newStatus}");
+
                 var success = await _databaseService.UpdateDriverStatusAsync(DriverToArchive.DriverId, newStatus);
                 if (success)
                 {
+                    Console.WriteLine("Driver status updated successfully");
                     IsArchiveConfirmModalVisible = false;
                     DriverToArchive = null;
 
@@ -382,6 +423,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
                 else
                 {
                     ErrorMessage = "Failed to update driver status";
+                    Console.WriteLine("Failed to update driver status");
                     IsArchiveConfirmModalVisible = false;
                     DriverToArchive = null;
                 }
@@ -389,6 +431,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
             catch (Exception ex)
             {
                 ErrorMessage = $"An error occurred: {ex.Message}";
+                Console.WriteLine($"ConfirmArchiveAsync error: {ex.Message}");
                 IsArchiveConfirmModalVisible = false;
                 DriverToArchive = null;
             }
@@ -397,6 +440,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
         [RelayCommand]
         public void CancelArchive()
         {
+            Console.WriteLine("CancelArchive called");
             IsArchiveConfirmModalVisible = false;
             DriverToArchive = null;
         }
@@ -405,16 +449,30 @@ namespace BlueLineTransit_FinalProject.ViewModels
         {
             try
             {
+                Console.WriteLine("LoadDrivers started");
                 var allDrivers = await _databaseService.GetAllDriversAsync();
+                Console.WriteLine($"Fetched {allDrivers?.Count ?? 0} drivers from database");
+
+                if (allDrivers != null && allDrivers.Any())
+                {
+                    foreach (var driver in allDrivers)
+                    {
+                        Console.WriteLine($"Driver: ID={driver.DriverId}, Name={driver.FullName}, License={driver.LicenseNumber}");
+                    }
+                }
 
                 // Update on main thread to ensure UI updates properly
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
-                    Drivers = allDrivers;
+                    Drivers = allDrivers ?? new List<Driver>();
+                    Console.WriteLine($"ViewModel Drivers property set to {Drivers.Count} items");
                 });
             }
-            catch
+            catch (Exception ex)
             {
+                Console.WriteLine($"Error in LoadDrivers: {ex.Message}");
+                Console.WriteLine($"Stack trace: {ex.StackTrace}");
+
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
                     Drivers = new List<Driver>();
@@ -431,6 +489,8 @@ namespace BlueLineTransit_FinalProject.ViewModels
         [RelayCommand]
         public void ShowAddDriverModal()
         {
+            Console.WriteLine("ShowAddDriverModal called");
+
             // Clear form
             Name = string.Empty;
             LicenseNumber = string.Empty;
@@ -450,6 +510,7 @@ namespace BlueLineTransit_FinalProject.ViewModels
         [RelayCommand]
         public void CloseAddDriverModal()
         {
+            Console.WriteLine("CloseAddDriverModal called");
             IsAddDriverModalVisible = false;
             Name = string.Empty;
             LicenseNumber = string.Empty;
@@ -458,6 +519,14 @@ namespace BlueLineTransit_FinalProject.ViewModels
             NameError = string.Empty;
             LicenseNumberError = string.Empty;
             PhoneError = string.Empty;
+        }
+
+        // Add a refresh command for debugging
+        [RelayCommand]
+        public async Task RefreshDriversAsync()
+        {
+            Console.WriteLine("RefreshDriversAsync called");
+            await LoadDrivers();
         }
     }
 }

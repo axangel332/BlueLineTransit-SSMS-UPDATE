@@ -26,6 +26,7 @@ namespace BlueLineTransit_FinalProject
             builder.Services.AddTransient<MainLayoutPage>();
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<DashboardPage>();
+            builder.Services.AddTransient<DispatcherPanelPage>(); // Add this
             builder.Services.AddTransient<ManageUsersPage>();
             builder.Services.AddTransient<ManageDriversPage>();
             builder.Services.AddTransient<ManageVehiclesPage>();
@@ -34,6 +35,7 @@ namespace BlueLineTransit_FinalProject
 
             builder.Services.AddTransient<DashboardViewModel>();
             builder.Services.AddTransient<LoginViewModel>();
+            builder.Services.AddTransient<DispatcherPanelViewModel>(); // Add this
             builder.Services.AddTransient<ManageUsersViewModel>();
             builder.Services.AddTransient<ManageDriversViewModel>();
             builder.Services.AddTransient<ManageVehiclesViewModel>();

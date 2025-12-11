@@ -6,16 +6,21 @@
     xmlns:local="clr-namespace:BlueLineTransit_FinalProject"
     Title="BlueLine Transit">
 
+    <!-- Login Page -->
     <ShellContent
         Title="Login"
         ContentTemplate="{DataTemplate local:LoginPage}"
         Route="LoginPage" />
 
+    <!-- Admin Panel -->
     <ShellContent
         Title="Admin Panel"
         ContentTemplate="{DataTemplate local:MainLayoutPage}"
         Route="MainLayoutPage" />
 
-   
-
+    <!-- Dispatcher Panel (Now properly a Page) -->
+    <ShellContent
+        Title="Dispatcher"
+        ContentTemplate="{DataTemplate local:DispatcherPanelPage}"
+        Route="DispatcherPanelPage" />
 </Shell>

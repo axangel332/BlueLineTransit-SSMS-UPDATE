@@ -8,13 +8,12 @@ namespace BlueLineTransit_FinalProject
         {
             if (value is string status)
             {
-                return status switch
+                return status.ToLower() switch
                 {
-                    "Active" => Color.FromArgb("#3B82F6"), // Blue
-                    "On Leave" => Color.FromArgb("#F59E0B"), // Amber/Orange
-                    "Maintenance" => Color.FromArgb("#9CA3AF"), // Light Gray
-                    "Archived" => Color.FromArgb("#6B7280"), // Gray
-                    _ => Color.FromArgb("#6B7280") // Default gray
+                    "available" => Color.FromArgb("#10B981"), // Green
+                    "on leave" => Color.FromArgb("#F59E0B"),  // Orange
+                    "archived" => Color.FromArgb("#6B7280"),  // Gray
+                    _ => Color.FromArgb("#6B7280")            // Default gray
                 };
             }
             return Color.FromArgb("#6B7280");
@@ -26,4 +25,3 @@ namespace BlueLineTransit_FinalProject
         }
     }
 }
-
